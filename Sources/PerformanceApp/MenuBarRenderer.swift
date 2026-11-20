@@ -130,6 +130,23 @@ enum MenuBarRenderer {
     /// `appearance`, when given, is made current during drawing so dynamic
     /// colours (`.dynamic` tint, alert variants) resolve against the real
     /// menu-bar look rather than the app's.
+    /// Runs `draw` with `appearance` made current, so dynamic colours resolve
+    /// against the menu bar's real look rather than the app's.
+    ///
+    /// `NSAppearance.current` has been deprecated as a setter since macOS 12
+    /// and this repo builds with -warnings-as-errors, so the supported call is
+    /// the only way in. It takes a closure rather than returning a value, hence
+    /// the capture.
+    private static func rendered(in appearance: NSAppearance?,
+                                 _ draw: () -> NSImage) -> NSImage {
+        guard let appearance else { return draw() }
+        var image: NSImage?
+        appearance.performAsCurrentDrawingAppearance { image = draw() }
+        // performAsCurrentDrawingAppearance runs its closure synchronously, so
+        // this is never nil; drawing without the appearance beats trapping.
+        return image ?? draw()
+    }
+
     static func image(metric: MenuBarMetric,
                       effectiveStyle: MenuBarStyle,
                       text: String,
@@ -139,9 +156,6 @@ enum MenuBarRenderer {
                       isDiskSpace: Bool,
                       tint: Tint = .template,
                       appearance: NSAppearance? = nil) -> NSImage {
-        // `NSAppearance.current` has been deprecated since macOS 12 and the
-        // project builds with -warnings-as-errors, so the appearance is made
-        // current through the supported call instead.
         let draw = {
             drawMetric(metric: metric,
                        effectiveStyle: effectiveStyle,
@@ -152,12 +166,7 @@ enum MenuBarRenderer {
                        isDiskSpace: isDiskSpace,
                        tint: tint)
         }
-        var img: NSImage!
-        if let appearance {
-            appearance.performAsCurrentDrawingAppearance { img = draw() }
-        } else {
-            img = draw()
-        }
+        let img = rendered(in: appearance, draw)
         // Template only for uncoloured drawings: an alert-coloured slot must
         // keep its orange/red, so it ships as a regular (non-retinted) image.
         img.isTemplate = (tint == .template && severity == .normal)
@@ -260,14 +269,7 @@ enum MenuBarRenderer {
             }
             return true
         } }
-        // See `image(metric:...)`: the deprecated `NSAppearance.current` setter
-        // would fail the build.
-        var img: NSImage!
-        if let appearance {
-            appearance.performAsCurrentDrawingAppearance { img = build() }
-        } else {
-            img = build()
-        }
+        let img = rendered(in: appearance, build)
         img.isTemplate = !images.isEmpty && images.allSatisfy(\.isTemplate)
         return img
     }
