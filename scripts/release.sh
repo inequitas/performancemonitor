@@ -99,12 +99,18 @@ if [ "$BETA" = true ] && ! grep -qE "$VERSION_HEADING_RE" "$CHANGELOG"; then
     echo "==> No CHANGELOG.md section for ${TAG} — using default beta release notes (not required for beta)."
 else
     if ! grep -qE "$VERSION_HEADING_RE" "$CHANGELOG"; then
-        if grep -qE '^##[[:space:]]+Unreleased([[:space:]]|$)' "$CHANGELOG"; then
+        if grep -qE '^##[[:space:]]+Unreleased([[:space:]:]|$)' "$CHANGELOG"; then
             TODAY="$(date +%Y-%m-%d)"
             echo "==> Renaming '## Unreleased' -> '## ${TAG} *(${TODAY})*' in ${CHANGELOG}..."
             # Only the single heading line is rewritten; every other line
             # (including the rest of that section's body) is left untouched.
-            sed -i '' -E "s/^##[[:space:]]+Unreleased([[:space:]]|\$).*/## ${TAG} *(${TODAY})*/" "$CHANGELOG"
+            # Two shapes: a bare "## Unreleased", and a titled
+            # "## Unreleased: Something", whose title is carried over rather
+            # than thrown away. Keep this in step with the grep above.
+            sed -i '' -E \
+                -e "s/^##[[:space:]]+Unreleased:[[:space:]]*(.+)\$/## ${TAG}: \1 *(${TODAY})*/" \
+                -e "s/^##[[:space:]]+Unreleased[[:space:]]*\$/## ${TAG} *(${TODAY})*/" \
+                "$CHANGELOG"
         else
             echo "ERROR: ${CHANGELOG} has no section for ${TAG} and no 'Unreleased' heading to rename." >&2
             echo "       Add a '## ${TAG}' (or '### ${TAG}') section before releasing." >&2
