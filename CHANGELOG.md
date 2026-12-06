@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Unreleased: Memory, measured properly
 
 **Fixed**
 - **Memory used was wrong, in both directions.** The sampler counted file-backed pages the system can reclaim at any moment as used, and left compressed memory out of the total entirely. It now reports app memory plus wired plus compressed, which is what Activity Monitor shows. Which way your figure moves depends on your Mac: one with a lot of file cache will read lower than before, one with a lot of compressed memory will read higher. Fixed by [@szkocot](https://github.com/szkocot) in [#14](https://github.com/inequitas/performancemonitor/pull/14).
