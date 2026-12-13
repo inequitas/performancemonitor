@@ -1,0 +1,2280 @@
+{
+  "version": 1,
+  "language": "zh-Hant",
+  "entries": [
+    {
+      "match": {
+        "name": "kernel_task"
+      },
+      "title": "核心",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "macOS 本身的核心。它也會有意使用 CPU 來讓機器保持涼爽,因此這裡出現高佔用往往意味著系統正在管理發熱,而不是出了什麼問題。無法將其退出,退出也無濟於事。"
+    },
+    {
+      "match": {
+        "name": "WindowServer"
+      },
+      "title": "Window Server",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "繪製你看到的一切內容,並將點選傳遞給App。顯示器數量、高重新整理率和動畫效果越多,它的佔用就越高,因此外接顯示器會讓它更加繁忙。至關重要。"
+    },
+    {
+      "match": {
+        "name": "launchd"
+      },
+      "title": "launchd",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "macOS 啟動的第一個程序,程序 ID 為 1。它負責啟動並監督其他所有服務。至關重要,切勿將其退出。"
+    },
+    {
+      "match": {
+        "name": "loginwindow"
+      },
+      "title": "登入視窗",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "掌管你的登入會話,並負責協調登出與關機。將其退出會立即讓你登出登入。"
+    },
+    {
+      "match": {
+        "name": "Dock"
+      },
+      "title": "Dock",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "Dock、排程中心和 Stage Manager 所在的程序。將其退出沒有影響,macOS 會在一秒內重新啟動它。"
+    },
+    {
+      "match": {
+        "name": "Finder"
+      },
+      "title": "Finder",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "檔案管理器與桌面。可以放心將其退出,它會立刻重新出現。"
+    },
+    {
+      "match": {
+        "name": "SystemUIServer"
+      },
+      "title": "選單列附加專案",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "繪製選單列右側較舊樣式的選單列專案。將其退出後它會重新啟動,圖示隨後會再次出現。"
+    },
+    {
+      "match": {
+        "name": "ControlCenter"
+      },
+      "title": "控制中心",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "負責控制中心以及大多數現代樣式的選單列專案。退出後會自動重新啟動。"
+    },
+    {
+      "match": {
+        "name": "WindowManager"
+      },
+      "title": "Stage Manager",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "負責處理 Stage Manager 與視窗的平鋪排列。除非你正在使用這些功能,否則處於閒置狀態。"
+    },
+    {
+      "match": {
+        "name": "runningboardd"
+      },
+      "title": "RunningBoard",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "決定哪些程序可以執行,並暫停未在使用的App。這是 macOS 讓後臺App保持低消耗的機制之一。"
+    },
+    {
+      "match": {
+        "name": "mds"
+      },
+      "title": "Spotlight（索引伺服器）",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "Spotlight 的索引伺服器。它負責協調索引編制工作,但自身做的事情很少;真正繁重的工作由 mds_stores 和 mdworker 完成。",
+      "group": "Spotlight indexing"
+    },
+    {
+      "match": {
+        "name": "mds_stores"
+      },
+      "title": "Spotlight（索引）",
+      "category": "background",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "寫入 Spotlight 索引。在大量檔案複製、遷移或 macOS 更新之後,短時間內佔用較高是正常現象,之後會自行平息。如果一直不平息,可以重建索引。",
+      "group": "Spotlight indexing"
+    },
+    {
+      "match": {
+        "name": "mdworker"
+      },
+      "title": "Spotlight（檔案讀取）",
+      "category": "background",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "逐個讀取檔案,以便 Spotlight 為其內容建立索引。同時出現多個生命週期很短的副本是正常現象。",
+      "group": "Spotlight indexing"
+    },
+    {
+      "match": {
+        "name": "mdworker_shared"
+      },
+      "title": "Spotlight（檔案讀取）",
+      "category": "background",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "為 Spotlight 索引讀取單個檔案。生命週期很短,並以批次方式啟動。",
+      "group": "Spotlight indexing"
+    },
+    {
+      "match": {
+        "name": "corespotlightd"
+      },
+      "title": "Spotlight（App資料）",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "為App交給 Spotlight 的資料建立索引,例如郵件和資訊,而非磁碟上的檔案。",
+      "group": "Spotlight indexing"
+    },
+    {
+      "match": {
+        "name": "bird"
+      },
+      "title": "iCloud Drive",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "同步 iCloud Drive。檔案上傳或下載時會較為繁忙,其餘時候則很安靜。這個奇怪的名字是歷史遺留問題。"
+    },
+    {
+      "match": {
+        "name": "cloudd"
+      },
+      "title": "iCloud",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "為將資料儲存在 iCloud 中的App與 iCloud 通訊。活動情況取決於目前正在同步的內容。"
+    },
+    {
+      "match": {
+        "name": "fileproviderd"
+      },
+      "title": "檔案提供程式",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "執行在 Finder 中顯示的雲端儲存整合功能,包括 iCloud Drive、Dropbox 和 OneDrive。"
+    },
+    {
+      "match": {
+        "name": "backupd"
+      },
+      "title": "Time Machine",
+      "category": "background",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "執行 Time Machine 備份。備份過程中磁碟和 CPU 佔用較高正是備份工作本身,備份完成後便會停止。"
+    },
+    {
+      "match": {
+        "name": "nsurlsessiond"
+      },
+      "title": "後臺下載",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "代表App在後臺執行下載和上傳,包括 App Store 與系統更新。"
+    },
+    {
+      "match": {
+        "name": "apsd"
+      },
+      "title": "推送通知",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "維持與 Apple 推送通知服務的連線。幾乎始終處於閒置狀態。"
+    },
+    {
+      "match": {
+        "name": "photoanalysisd"
+      },
+      "title": "照片（分析）",
+      "category": "background",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "掃描你的照片資料庫以識別面孔、場景和重複項。在大批次匯入照片後,它會高強度執行數小時,之後就徹底停止。它還會等待 Mac 處於閒置狀態並接通電源時才執行。"
+    },
+    {
+      "match": {
+        "name": "photolibraryd"
+      },
+      "title": "照片（資料庫）",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "在“照片”App或任何讀取該資料庫的程式開啟期間,管理照片資料庫。"
+    },
+    {
+      "match": {
+        "name": "mediaanalysisd"
+      },
+      "title": "媒體分析",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "為看圖識物（Visual Look Up）和實況文字（Live Text）功能分析影像與影片。傾向於在 Mac 閒置時執行。"
+    },
+    {
+      "match": {
+        "name": "coreaudiod"
+      },
+      "title": "Core Audio",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "處理所有音訊輸入和輸出。只要有內容在播放,持續保持較低佔用就是正常的,並且它從不會完全停止。"
+    },
+    {
+      "match": {
+        "name": "AudioComponentRegistrar"
+      },
+      "title": "音訊外掛掃描程式",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "掃描音訊外掛,以便App能夠列出它們。安裝外掛後會短暫執行。"
+    },
+    {
+      "match": {
+        "name": "airportd"
+      },
+      "title": "Wi-Fi",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "管理 Wi-Fi 連線,包括掃描網路。網路發生變化時出現短暫活動是正常現象。"
+    },
+    {
+      "match": {
+        "name": "bluetoothd"
+      },
+      "title": "藍牙",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "管理藍牙裝置及其連線。"
+    },
+    {
+      "match": {
+        "name": "sharingd"
+      },
+      "title": "共享",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "為 AirDrop、Handoff、通用剪貼簿和螢幕共享提供支援。"
+    },
+    {
+      "match": {
+        "name": "rapportd"
+      },
+      "title": "Continuity",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "為 Handoff、Sidecar 和 Continuity Camera 查詢附近的 Apple 裝置。"
+    },
+    {
+      "match": {
+        "name": "mDNSResponder"
+      },
+      "title": "Bonjour",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "解析本地網路中的名稱,並查詢印表機、揚聲器等裝置。它也參與日常的普通名稱查詢。"
+    },
+    {
+      "match": {
+        "name": "configd"
+      },
+      "title": "系統配置",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "跟蹤網路配置,並在配置發生變化時通知App。"
+    },
+    {
+      "match": {
+        "name": "symptomsd"
+      },
+      "title": "網路質量",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "監測網路狀況,以便系統能夠對不佳的連線做出反應。"
+    },
+    {
+      "match": {
+        "name": "socketfilterfw"
+      },
+      "title": "App程式防火牆",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "macOS 的App程式防火牆。除非已啟用並正在過濾,否則處於閒置狀態。"
+    },
+    {
+      "match": {
+        "name": "trustd"
+      },
+      "title": "證書檢查",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "在App建立安全連線時檢查證書。頻繁出現的短暫活動是正常現象,它是在替正在使用網路的程式執行這項工作。"
+    },
+    {
+      "match": {
+        "name": "securityd"
+      },
+      "title": "鑰匙串",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "管理鑰匙串與加密操作。"
+    },
+    {
+      "match": {
+        "name": "syspolicyd"
+      },
+      "title": "Gatekeeper",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "在App執行前對其進行檢查,並執行 Gatekeeper 的規則。第一次開啟新下載的App時,它最為繁忙。"
+    },
+    {
+      "match": {
+        "name": "amfid"
+      },
+      "title": "程式碼簽名",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "在程式啟動時驗證程式碼簽名。"
+    },
+    {
+      "match": {
+        "name": "XProtect"
+      },
+      "title": "XProtect",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "Apple 內建的惡意軟體掃描程式。偶爾短暫執行。"
+    },
+    {
+      "match": {
+        "name": "XProtectRemediatorScan"
+      },
+      "title": "XProtect 掃描",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "Apple 的惡意軟體修復掃描。按計劃執行,佔用 CPU 數分鐘後便會停止。"
+    },
+    {
+      "match": {
+        "name": "opendirectoryd"
+      },
+      "title": "目錄服務",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "處理使用者帳號、群組和身份驗證。"
+    },
+    {
+      "match": {
+        "name": "tccd"
+      },
+      "title": "隱私權限",
+      "category": "security",
+      "vendor": "Apple",
+      "description": "執行你所授予的隱私權限,例如攝像頭、麥克風和螢幕錄製的存取權限。"
+    },
+    {
+      "match": {
+        "name": "cfprefsd"
+      },
+      "title": "偏好設定",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "讀取和寫入App的偏好設定。每個使用者會話中都會存在,通常處於閒置狀態。"
+    },
+    {
+      "match": {
+        "name": "distnoted"
+      },
+      "title": "通知（內部）",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "在程序之間傳遞內部通知,並非你在螢幕上看到的那種通知。"
+    },
+    {
+      "match": {
+        "name": "notifyd"
+      },
+      "title": "通知（內部）",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "在程序之間傳遞底層的系統通知。"
+    },
+    {
+      "match": {
+        "name": "logd"
+      },
+      "title": "統一日誌",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "收集系統日誌。短暫活動是正常現象;持續高佔用通常意味著有其他東西在過度記錄日誌。"
+    },
+    {
+      "match": {
+        "name": "diagnosticd"
+      },
+      "title": "診斷",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "在App或系統請求時收集診斷資訊。"
+    },
+    {
+      "match": {
+        "name": "powerd"
+      },
+      "title": "電源管理",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "管理睡眠、喚醒和電源宣告,由它決定你的 Mac 是否可以進入睡眠。"
+    },
+    {
+      "match": {
+        "name": "thermalmonitord"
+      },
+      "title": "溫度管理",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "監測溫度,並在需要時要求系統降低速度。"
+    },
+    {
+      "match": {
+        "name": "lsd"
+      },
+      "title": "Launch Services",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "記錄哪個App負責開啟哪種檔案型別。"
+    },
+    {
+      "match": {
+        "name": "launchservicesd"
+      },
+      "title": "Launch Services",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "登記已安裝的App及其能夠開啟的文稿型別。"
+    },
+    {
+      "match": {
+        "name": "appleeventsd"
+      },
+      "title": "Apple Events",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "在App之間傳遞自動化訊息,包括 AppleScript 和“快捷指令”。"
+    },
+    {
+      "match": {
+        "name": "UserEventAgent"
+      },
+      "title": "系統事件",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "執行一些小型系統外掛,對裝置連線等事件做出響應。"
+    },
+    {
+      "match": {
+        "name": "fseventsd"
+      },
+      "title": "檔案系統事件",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "記錄檔案系統的變化,以便告知App發生了哪些改動。在大量檔案被寫入時會較為繁忙。"
+    },
+    {
+      "match": {
+        "name": "revisiond"
+      },
+      "title": "文稿版本管理",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "為支援“恢復到”功能的App儲存文稿的版本歷史記錄。"
+    },
+    {
+      "match": {
+        "name": "spindump"
+      },
+      "title": "無響應報告器",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "對已停止響應的App進行取樣,以便生成報告。它的出現說明有其他東西卡住了。"
+    },
+    {
+      "match": {
+        "name": "ReportCrash"
+      },
+      "title": "崩潰報告器",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "在App意外退出後寫入崩潰報告。生命週期很短。"
+    },
+    {
+      "match": {
+        "name": "swift-frontend"
+      },
+      "title": "Swift 編譯器",
+      "category": "developer",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "編譯 Swift 程式碼。構建期間 CPU 佔用較高,正是構建過程本身。"
+    },
+    {
+      "match": {
+        "name": "clang"
+      },
+      "title": "Clang 編譯器",
+      "category": "developer",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "編譯 C、C++ 和 Objective-C 程式碼。"
+    },
+    {
+      "match": {
+        "name": "SourceKitService"
+      },
+      "title": "Xcode（程式碼智慧）",
+      "category": "developer",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "在 Xcode 中提供自動完成和語法檢查功能。在大型專案中可能佔用較高。",
+      "group": "Xcode"
+    },
+    {
+      "match": {
+        "name": "XCBBuildService"
+      },
+      "title": "Xcode（構建系統）",
+      "category": "developer",
+      "vendor": "Apple",
+      "description": "協調 Xcode 的構建過程。",
+      "group": "Xcode"
+    },
+    {
+      "match": {
+        "name": "com.apple.CodeSigningHelper"
+      },
+      "title": "程式碼簽名輔助程式",
+      "category": "developer",
+      "vendor": "Apple",
+      "description": "在構建過程中對程式碼進行簽名。"
+    },
+    {
+      "match": {
+        "name": "node"
+      },
+      "title": "Node.js",
+      "category": "developer",
+      "vendor": null,
+      "description": "一個 Node.js 程式。它在做什麼完全取決於是哪個專案啟動了它。"
+    },
+    {
+      "match": {
+        "name": "Terminal"
+      },
+      "title": "終端",
+      "category": "app",
+      "vendor": "Apple",
+      "description": "“終端”App。它的 CPU 佔用通常歸於其中執行的程式。"
+    },
+    {
+      "match": {
+        "name": "com.apple.WebKit.WebContent"
+      },
+      "title": "網頁（WebKit）",
+      "category": "helper",
+      "vendor": "Apple",
+      "description": "一個網頁，執行在 macOS 用來隔離它的程序中。Safari 會用到，郵件、備忘錄、App Store 及任何顯示網頁的 App 也會，因此無法據此判斷屬於哪個 App。",
+      "group": "WebKit"
+    },
+    {
+      "match": {
+        "name": "com.apple.WebKit.Networking"
+      },
+      "title": "網頁網路（WebKit）",
+      "category": "helper",
+      "vendor": "Apple",
+      "description": "代表正在顯示網頁內容的 App 處理其網路流量。",
+      "group": "WebKit"
+    },
+    {
+      "match": {
+        "name": "com.apple.WebKit.GPU"
+      },
+      "title": "網頁圖形（WebKit）",
+      "category": "helper",
+      "vendor": "Apple",
+      "description": "使用圖形晶片繪製網頁內容，由所有顯示網頁檢視的 App 共用。",
+      "group": "WebKit"
+    },
+    {
+      "match": {
+        "name": "Safari"
+      },
+      "title": "Safari",
+      "category": "app",
+      "vendor": "Apple",
+      "description": "Safari 本身。各個頁面在獨立的程序中執行,因此繁忙的標籤頁會顯示在 Safari（網頁）下,而不是這裡。"
+    },
+    {
+      "match": {
+        "name": "wdavdaemon"
+      },
+      "title": "Microsoft Defender",
+      "category": "security",
+      "vendor": "Microsoft",
+      "description": "Microsoft Defender 的掃描引擎。在開發者機器上持續高佔用,通常意味著它正在掃描構建輸出;將構建目錄排除在掃描範圍之外是常見的解決辦法,而在受管理的 Mac 上,這是 IT 部門需要做出的決定。",
+      "group": "wdavdaemon"
+    },
+    {
+      "match": {
+        "name": "wdavdaemon_enterprise"
+      },
+      "title": "Microsoft Defender（受管理）",
+      "category": "security",
+      "vendor": "Microsoft",
+      "description": "Microsoft Defender 的受管理元件,由你所在的組織配置,而非由你本人配置。",
+      "group": "wdavdaemon"
+    },
+    {
+      "match": {
+        "name": "wdavdaemon_unprivileged"
+      },
+      "title": "Microsoft Defender（掃描程式）",
+      "category": "security",
+      "vendor": "Microsoft",
+      "description": "Microsoft Defender 中不需要提升權限即可檢查檔案的部分。",
+      "group": "wdavdaemon"
+    },
+    {
+      "match": {
+        "name": "com.microsoft.autoupdate.helper"
+      },
+      "title": "Microsoft AutoUpdate",
+      "category": "background",
+      "vendor": "Microsoft",
+      "description": "檢查並安裝 Microsoft App程式的更新。"
+    },
+    {
+      "match": {
+        "nameSuffix": " Helper (Renderer)"
+      },
+      "title": "瀏覽器標籤頁或視窗",
+      "category": "helper",
+      "vendor": null,
+      "description": "基於 Chromium 或 Electron 構建的App的一個頁面或視窗,這類App不僅包括瀏覽器,也包括許多桌面App。每個標籤頁都有自己的程序,因此佔用較高的頁面會顯示在這裡,而不是顯示在App本身下。"
+    },
+    {
+      "match": {
+        "nameSuffix": " Helper (GPU)"
+      },
+      "title": "App圖形輔助程序",
+      "category": "helper",
+      "vendor": null,
+      "description": "使用 GPU 繪製 Chromium 或 Electron App的介面。"
+    },
+    {
+      "match": {
+        "nameSuffix": " Helper (Plugin)"
+      },
+      "title": "App外掛輔助程序",
+      "category": "helper",
+      "vendor": null,
+      "description": "為 Chromium 或 Electron App執行外掛,與App本身相互隔離。"
+    },
+    {
+      "match": {
+        "nameSuffix": " Helper"
+      },
+      "title": "App輔助程序",
+      "category": "helper",
+      "vendor": null,
+      "description": "屬於其名稱前所標示App的後臺程序。Chromium 和 Electron App會將工作拆分到多個這樣的程序中。"
+    },
+    {
+      "match": {
+        "name": "plugin-container"
+      },
+      "title": "Firefox（頁面或外掛）",
+      "category": "helper",
+      "vendor": "Mozilla",
+      "description": "為 Firefox 渲染一個頁面或執行一個外掛。同時存在多個是正常現象,佔用較高的標籤頁會顯示在這裡,而不是顯示在 Firefox 下。",
+      "group": "firefox"
+    },
+    {
+      "match": {
+        "name": "firefox"
+      },
+      "title": "Firefox",
+      "category": "app",
+      "vendor": "Mozilla",
+      "description": "Firefox 本身。各個頁面以 plugin-container 的形式執行,因此繁忙的標籤頁會顯示在那裡。",
+      "group": "firefox"
+    },
+    {
+      "match": {
+        "name": "corebrightnessd"
+      },
+      "title": "螢幕亮度",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "管理螢幕亮度、夜覽（Night Shift）和原彩顯示（True Tone）功能。"
+    },
+    {
+      "match": {
+        "name": "nearbyd"
+      },
+      "title": "附近的裝置",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "為 AirDrop、Handoff 和 Continuity 偵測附近的 Apple 裝置。"
+    },
+    {
+      "match": {
+        "name": "wifip2pd"
+      },
+      "title": "Wi-Fi Direct",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "處理 AirDrop 和 AirPlay 所使用的裝置間直連 Wi-Fi。"
+    },
+    {
+      "match": {
+        "name": "SidecarRelay"
+      },
+      "title": "Sidecar",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "執行 Sidecar 功能,該功能可將 iPad 用作第二臺顯示器。"
+    },
+    {
+      "match": {
+        "name": "ContinuityCaptureAgent"
+      },
+      "title": "Continuity Camera",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "讓你的 iPhone 可以作為這臺 Mac 的攝像頭或麥克風使用。"
+    },
+    {
+      "match": {
+        "name": "com.apple.cmio.registerassistantservice"
+      },
+      "title": "相機服務",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "登記攝像頭裝置,以便App能夠使用它們。"
+    },
+    {
+      "match": {
+        "name": "com.apple.DriverKit-AppleBCMWLAN"
+      },
+      "title": "Wi-Fi 驅動程式",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "Wi-Fi 硬體驅動程式,按照 macOS 目前的要求在核心之外執行。"
+    },
+    {
+      "match": {
+        "name": "netext"
+      },
+      "title": "Defender（網路擴充套件）",
+      "category": "security",
+      "vendor": "Microsoft",
+      "description": "Microsoft Defender 的網路過濾器,由你所在的組織以系統擴充套件的形式安裝。",
+      "group": "wdavdaemon"
+    },
+    {
+      "match": {
+        "name": "epsext"
+      },
+      "title": "Defender（終端安全）",
+      "category": "security",
+      "vendor": "Microsoft",
+      "description": "Microsoft Defender 的終端安全擴充套件,即時檢查程序和檔案的活動。",
+      "group": "wdavdaemon"
+    },
+    {
+      "match": {
+        "name": "Performance Monitor"
+      },
+      "title": "Performance Monitor",
+      "category": "app",
+      "vendor": null,
+      "description": "本App自身。它對你在這裡看到的內容進行取樣,在沒有視窗開啟時會暫停取樣。如果它長時間佔據這份列表的首位,那就是一個值得報告的漏洞。"
+    },
+    {
+      "match": {
+        "name": "locationd"
+      },
+      "title": "定位服務",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "使用 Wi-Fi 網路而非 GPS 來判斷你的 Mac 所在的位置。在App或系統提出請求時執行,例如用於確定時區和天氣。"
+    },
+    {
+      "match": {
+        "name": "searchpartyd"
+      },
+      "title": "查詢",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "為“查詢”功能提供支援,包括幫助定位他人丟失裝置的匿名中繼功能。"
+    },
+    {
+      "match": {
+        "name": "mediaremoted"
+      },
+      "title": "媒體控制",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "處理來自鍵盤、耳機和控制中心的播放、暫停和切換操作。"
+    },
+    {
+      "match": {
+        "name": "VTDecoderXPCService"
+      },
+      "title": "影片解碼器",
+      "category": "system",
+      "vendor": "Apple",
+      "description": "代表App解碼影片,出於安全考慮在獨立程序中執行。只要有影片在播放就會處於活動狀態。"
+    },
+    {
+      "match": {
+        "name": "contextstored"
+      },
+      "title": "Siri 建議",
+      "category": "background",
+      "vendor": "Apple",
+      "description": "儲存支撐 Siri 建議和 Spotlight 排序功能的裝置端使用習慣資料。"
+    },
+    {
+      "match": {
+        "name": "zsh"
+      },
+      "title": "Shell",
+      "category": "developer",
+      "vendor": null,
+      "description": "一種命令列 Shell。它的 CPU 佔用歸於其中執行的命令。"
+    },
+    {
+      "match": {
+        "name": "bash"
+      },
+      "title": "Shell",
+      "category": "developer",
+      "vendor": null,
+      "description": "一種命令列 Shell。它的 CPU 佔用歸於其中執行的命令。"
+    },
+    {
+      "match": {
+        "name": "Spotlight"
+      },
+      "title": "Spotlight（搜尋視窗）",
+      "category": "app",
+      "vendor": "Apple",
+      "description": "Spotlight 搜尋視窗本身,並非索引程式。索引工作會顯示為 mds_stores。"
+    },
+    {
+      "match": {
+        "name": "Music"
+      },
+      "title": "音樂",
+      "category": "app",
+      "vendor": "Apple",
+      "description": "“音樂”App。"
+    },
+    {
+      "match": {
+        "name": "Mail"
+      },
+      "title": "郵件",
+      "category": "app",
+      "vendor": "Apple",
+      "description": "“郵件”App。在設定完成後,取得併為大型郵箱建立索引會使其忙碌一段時間。"
+    },
+    {
+      "match": {
+        "name": "Spotlight indexing"
+      },
+      "title": "聚焦搜尋（建立索引）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "共同建立聚焦搜尋索引的後臺程序。在 macOS 更新後或大量檔案變動時最繁忙，索引完成後會自行平靜下來。"
+    },
+    {
+      "match": {
+        "name": "WebKit"
+      },
+      "title": "WebKit（網頁）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "macOS 用來顯示網頁的程序。Safari 會用到它們，郵件、備忘錄、App Store 以及任何顯示網頁內容的 App 也會，因此無法歸到某一個 App。"
+    },
+    {
+      "match": {
+        "name": "Xcode"
+      },
+      "title": "Xcode",
+      "category": "developer",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "Apple 的開發環境，以及它為編譯和程式碼補全啟動的輔助程序。編譯或建立索引期間佔用大量 CPU 屬於正常。"
+    },
+    {
+      "match": {
+        "name": "Claude"
+      },
+      "title": "Claude（桌面 App）",
+      "category": "app",
+      "vendor": "Anthropic",
+      "expectedHigh": false,
+      "description": "Anthropic 的 Claude 桌面App。與其他 Electron App一樣，它為每個視窗和後臺任務各執行一個輔助程序，因此顯示為一組。",
+      "group": "Claude"
+    },
+    {
+      "match": {
+        "name": "claude"
+      },
+      "title": "Claude Code（命令列）",
+      "category": "developer",
+      "vendor": "Anthropic",
+      "expectedHigh": false,
+      "description": "在終端中執行的 Anthropic 程式設計助手。它與 Claude 桌面 App 是不同的程式，因此顯示為兩行。"
+    },
+    {
+      "match": {
+        "name": "MSTeams"
+      },
+      "title": "Microsoft Teams",
+      "category": "app",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "微軟的聊天與會議 App。每個視窗執行一個網頁檢視，通話另有獨立程序，因此通常顯示為一組。"
+    },
+    {
+      "match": {
+        "name": "Microsoft Teams WebView"
+      },
+      "title": "Microsoft Teams（視窗）",
+      "category": "helper",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "一個 Teams 視窗或面板。每個開啟的檢視各有一個，因此會同時出現多個。",
+      "group": "MSTeams"
+    },
+    {
+      "match": {
+        "name": "Microsoft Teams ModuleHost"
+      },
+      "title": "Microsoft Teams（載入項）",
+      "category": "helper",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "執行 Teams 中單獨載入的部分，例如會議載入項。",
+      "group": "MSTeams"
+    },
+    {
+      "match": {
+        "name": "WhatsApp"
+      },
+      "title": "WhatsApp",
+      "category": "app",
+      "vendor": "Meta",
+      "expectedHigh": false,
+      "description": "WhatsApp 桌面App。開啟的聊天和媒體越多，佔用的記憶體越大。"
+    },
+    {
+      "match": {
+        "name": "OneDrive"
+      },
+      "title": "OneDrive",
+      "category": "app",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "微軟的檔案同步服務。上傳或下載時忙碌，同步完成後就會安靜下來。"
+    },
+    {
+      "match": {
+        "name": "com.apple.geod"
+      },
+      "title": "定位服務",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "確定 Mac 的位置，供請求定位的 App 以及時區、查詢等功能使用。"
+    },
+    {
+      "match": {
+        "name": "Siri"
+      },
+      "title": "Siri",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "Siri 及 macOS 建議功能背後的後臺服務。它們在本機執行，只會短暫喚醒而非持續工作。"
+    },
+    {
+      "match": {
+        "name": "siriactionsd"
+      },
+      "title": "Siri（快捷指令）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "處理快捷指令，以及各 App 向 Siri 提供的操作。",
+      "group": "Siri"
+    },
+    {
+      "match": {
+        "name": "siriknowledged"
+      },
+      "title": "Siri（本機知識）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "維護 Siri 和聚焦搜尋用來給出建議的本機資訊。",
+      "group": "Siri"
+    },
+    {
+      "match": {
+        "name": "duetexpertd"
+      },
+      "title": "使用建議",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "學習你在什麼時候使用哪些 App，以便 macOS 給出建議。在本機執行，多數時間處於空閒。"
+    },
+    {
+      "match": {
+        "name": "chronod"
+      },
+      "title": "小元件",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "讓桌面和通知中心裡的小元件保持最新。"
+    },
+    {
+      "match": {
+        "name": "NotificationCenter"
+      },
+      "title": "通知中心",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "顯示通知，以及彙總通知的面板。"
+    },
+    {
+      "match": {
+        "name": "AppleSpell"
+      },
+      "title": "拼寫檢查",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "為所有使用系統文字框的 App 檢查拼寫和語法。"
+    },
+    {
+      "match": {
+        "name": "BackgroundShortcutRunner"
+      },
+      "title": "快捷指令（後臺）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "執行自動觸發的快捷指令，而非你手動開啟 App 時執行的那些。"
+    },
+    {
+      "match": {
+        "name": "IntuneMdmDaemon"
+      },
+      "title": "Microsoft Intune",
+      "category": "security",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "App僱主用來管理這臺 Mac 的設定與策略，常見於工作用裝置。"
+    },
+    {
+      "match": {
+        "name": "logioptionsplus_agent"
+      },
+      "title": "Logi Options+",
+      "category": "app",
+      "vendor": "Logitech",
+      "expectedHigh": false,
+      "description": "羅技為其滑鼠和鍵盤提供的軟體，負責按鍵分配與手勢。"
+    },
+    {
+      "match": {
+        "name": "LogiPluginService"
+      },
+      "title": "Logi Options+（外掛）",
+      "category": "helper",
+      "vendor": "Logitech",
+      "expectedHigh": false,
+      "description": "Logi Options+ 中為受支援App新增逐個 App 行為的部分。",
+      "group": "logioptionsplus_agent"
+    },
+    {
+      "match": {
+        "name": "com.apple.Virtualization.VirtualMachine"
+      },
+      "title": "虛擬機器",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "透過 Apple 虛擬化框架執行的虛擬機器，供執行其他作業系統的工具使用。它的佔用取決於裡面執行的內容。"
+    },
+    {
+      "match": {
+        "name": "com.apple.SafariPlatformSupport.Helper"
+      },
+      "title": "Safari（平臺支援）",
+      "category": "helper",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "Safari 用於擴充套件和網頁 App 等功能的後臺輔助程序。"
+    },
+    {
+      "match": {
+        "name": "WallpaperAerialsExtension"
+      },
+      "title": "牆紙（航拍動態）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "播放動態航拍牆紙和螢幕保護程式，只有在顯示時才會忙碌。"
+    },
+    {
+      "match": {
+        "name": "Bitwarden"
+      },
+      "title": "Bitwarden",
+      "category": "app",
+      "vendor": "Bitwarden",
+      "expectedHigh": false,
+      "description": "密碼管理器。與其他 Electron App一樣會執行多個程序，解鎖期間密碼庫以解密狀態儲存在記憶體中。"
+    },
+    {
+      "match": {
+        "name": "MTLCompilerService"
+      },
+      "title": "Metal 著色器編譯器",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "按需為 App 和遊戲編譯圖形程式碼。啟動或載入新場景時會短暫繁忙，隨後消失。"
+    },
+    {
+      "match": {
+        "name": "usernoted"
+      },
+      "title": "通知（投遞）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "投遞通知，並讓橫幅和標記與各 App 傳送的內容保持一致。"
+    },
+    {
+      "match": {
+        "name": "softwareupdated"
+      },
+      "title": "軟體更新",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在後臺檢查並下載 macOS 更新，只有下載期間才會佔用較多資源。"
+    },
+    {
+      "match": {
+        "name": "appstoreagent"
+      },
+      "title": "App Store（後臺）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在不開啟 App Store 視窗的情況下檢查更新並處理購買。"
+    },
+    {
+      "match": {
+        "name": "dataaccessd"
+      },
+      "title": "帳號同步",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "將郵件、通訊錄和日曆與你新增的帳號同步。長時間離線後或新增帳號時較為繁忙。"
+    },
+    {
+      "match": {
+        "name": "proactived"
+      },
+      "title": "使用建議（本機）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "根據你的使用方式判斷 macOS 接下來該建議什麼。在本機執行，多數時間空閒。"
+    },
+    {
+      "match": {
+        "name": "QuickLookUIService"
+      },
+      "title": "快速檢視",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "顯示在檔案上按空格鍵時出現的預覽，僅在預覽開啟期間存在。"
+    },
+    {
+      "match": {
+        "name": "extensionkitservice"
+      },
+      "title": "App 擴充套件宿主",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在獨立程序中執行某個 App 提供的擴充套件，例如共享選項或小元件。"
+    },
+    {
+      "match": {
+        "name": "AirDrop"
+      },
+      "title": "隔空投送",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "查詢附近裝置並向其傳輸檔案。共享面板開啟或正在傳輸時活躍。"
+    },
+    {
+      "match": {
+        "name": "generativeexperiencesd"
+      },
+      "title": "Apple 智慧",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "執行 Apple 寫作與摘要功能中在本機執行的部分，只有相關功能工作時才繁忙。"
+    },
+    {
+      "match": {
+        "name": "TGOnDeviceInferenceProviderService"
+      },
+      "title": "本機模型",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在本地執行機器學習模型，供無需向伺服器傳送資料的功能使用。"
+    },
+    {
+      "match": {
+        "name": "managedcorespotlightd"
+      },
+      "title": "聚焦搜尋（受管資料）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "為僱主裝置管理允許被搜尋的 App 內容建立索引。",
+      "group": "Spotlight indexing"
+    },
+    {
+      "match": {
+        "name": "AMPLibraryAgent"
+      },
+      "title": "音樂資料庫",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "維護並同步“音樂”和“TV”的資料庫。匯入或資料庫大幅變動後較為繁忙。"
+    },
+    {
+      "match": {
+        "name": "weatherd"
+      },
+      "title": "天氣",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "為“天氣” App、其小元件和選單列取得預報資料。"
+    },
+    {
+      "match": {
+        "name": "com.apple.weather.menu"
+      },
+      "title": "天氣（選單列）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "選單列中的天氣專案。",
+      "group": "weatherd"
+    },
+    {
+      "match": {
+        "name": "WeatherWidget"
+      },
+      "title": "天氣（小元件）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "桌面或通知中心裡的天氣小元件。",
+      "group": "weatherd"
+    },
+    {
+      "match": {
+        "name": "com.apple.Safari.SafeBrowsing.Service"
+      },
+      "title": "Safari（欺詐網站警告）",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "將網頁與 Apple 的已知欺詐網站列表比對，且不會把你存取的頁面告知 Apple。",
+      "group": "Safari"
+    },
+    {
+      "match": {
+        "name": "nbagent"
+      },
+      "title": "備忘錄（後臺）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在 App 關閉時處理備忘錄的同步及其共享擴充套件。"
+    },
+    {
+      "match": {
+        "name": "OneDrive Sync Service"
+      },
+      "title": "OneDrive（同步）",
+      "category": "helper",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "OneDrive 中真正執行上傳和下載的部分。",
+      "group": "OneDrive"
+    },
+    {
+      "match": {
+        "name": "com.microsoft.teams2.notificationcenter"
+      },
+      "title": "Microsoft Teams（通知）",
+      "category": "helper",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "顯示 Teams 通知，主視窗關閉時也會執行。",
+      "group": "MSTeams"
+    },
+    {
+      "match": {
+        "name": "Citrix Workspace"
+      },
+      "title": "Citrix Workspace",
+      "category": "app",
+      "vendor": "Citrix",
+      "expectedHigh": false,
+      "description": "連線僱主託管的App和桌面。遠端會話顯示期間 CPU 佔用較高。"
+    },
+    {
+      "match": {
+        "name": "FortiTray"
+      },
+      "title": "FortiClient",
+      "category": "security",
+      "vendor": "Fortinet",
+      "expectedHigh": false,
+      "description": "Fortinet VPN 與安全客戶端的選單列部分，通常由僱主安裝。"
+    },
+    {
+      "match": {
+        "name": "DisplayLinkUserAgent"
+      },
+      "title": "DisplayLink",
+      "category": "app",
+      "vendor": "DisplayLink",
+      "expectedHigh": true,
+      "description": "驅動透過擴充套件塢而非影片介面連線的額外顯示器。因為要自行壓縮畫面，會實際佔用 CPU。"
+    },
+    {
+      "match": {
+        "name": "Performance Monitor Beta"
+      },
+      "title": "Performance Monitor（測試版）",
+      "category": "app",
+      "vendor": null,
+      "expectedHigh": false,
+      "description": "本 App 的測試版本，與正式版並行或替代其執行。",
+      "group": "Performance Monitor"
+    },
+    {
+      "match": {
+        "name": "PowerChime"
+      },
+      "title": "充電提示音",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "插入電源時播放提示音並顯示閃電標誌，只執行片刻。"
+    },
+    {
+      "match": {
+        "name": "Firefox GPU Helper"
+      },
+      "title": "Firefox（圖形）",
+      "category": "helper",
+      "vendor": "Mozilla",
+      "expectedHigh": false,
+      "description": "使用圖形晶片繪製 Firefox 的頁面。名稱與 firefox 差別較大，只有詞彙表能把兩者關聯起來。",
+      "group": "firefox"
+    },
+    {
+      "match": {
+        "name": "LogiPluginServiceExt"
+      },
+      "title": "Logi Options+（外掛宿主）",
+      "category": "helper",
+      "vendor": "Logitech",
+      "expectedHigh": false,
+      "description": "執行 Logi Options+ 提供的某個逐 App 外掛。",
+      "group": "logioptionsplus_agent"
+    },
+    {
+      "match": {
+        "name": "LogiPluginServiceNative"
+      },
+      "title": "Logi Options+（裝置通訊）",
+      "category": "helper",
+      "vendor": "Logitech",
+      "expectedHigh": false,
+      "description": "與已連線的羅技滑鼠或鍵盤通訊。",
+      "group": "logioptionsplus_agent"
+    },
+    {
+      "match": {
+        "name": "telemetryd_v2"
+      },
+      "title": "Microsoft Defender（上報）",
+      "category": "security",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "將 Defender 的健康狀態與偵測報告發送給管理這臺 Mac 的一方。",
+      "group": "wdavdaemon"
+    },
+    {
+      "match": {
+        "name": "eapolclient"
+      },
+      "title": "網路登入（802.1X）",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在需要憑據的網路上完成 Mac 的登入認證，公司和校園 Wi-Fi 通常如此。"
+    },
+    {
+      "match": {
+        "name": "Spotify"
+      },
+      "title": "Spotify",
+      "category": "app",
+      "vendor": "Spotify",
+      "expectedHigh": false,
+      "description": "Spotify 音樂播放器。與其他 Electron App一樣，會為介面和播放執行多個輔助程序。"
+    },
+    {
+      "match": {
+        "name": "Microsoft Outlook"
+      },
+      "title": "Microsoft Outlook",
+      "category": "app",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "微軟的郵件與日曆 App。郵箱越多、本地快取越大，佔用的記憶體越多。"
+    },
+    {
+      "match": {
+        "name": "AdobeAcrobat"
+      },
+      "title": "Adobe Acrobat",
+      "category": "app",
+      "vendor": "Adobe",
+      "expectedHigh": false,
+      "description": "Adobe 的 PDF 閱讀與編輯軟體，以及它用於渲染和內建瀏覽器的輔助程序。"
+    },
+    {
+      "match": {
+        "name": "AcroCEF"
+      },
+      "title": "Adobe Acrobat（網頁檢視）",
+      "category": "helper",
+      "vendor": "Adobe",
+      "expectedHigh": false,
+      "description": "Acrobat 用於登入、文件雲和App內頁面的內嵌瀏覽器。",
+      "group": "AdobeAcrobat"
+    },
+    {
+      "match": {
+        "name": "AdobeResourceSynchronizer"
+      },
+      "title": "Adobe Acrobat（同步）",
+      "category": "helper",
+      "vendor": "Adobe",
+      "expectedHigh": false,
+      "description": "在後臺同步 Acrobat 的字型、設定和雲端文件。",
+      "group": "AdobeAcrobat"
+    },
+    {
+      "match": {
+        "name": "Acrobat Updater"
+      },
+      "title": "Adobe Acrobat（更新程式）",
+      "category": "helper",
+      "vendor": "Adobe",
+      "expectedHigh": false,
+      "description": "檢查並安裝 Acrobat 的更新。",
+      "group": "AdobeAcrobat"
+    },
+    {
+      "match": {
+        "name": "Microsoft AutoUpdate"
+      },
+      "title": "Microsoft AutoUpdate",
+      "category": "app",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "負責更新 Office、Teams、Edge 和 Defender，僅在檢查或下載時才忙碌。"
+    },
+    {
+      "match": {
+        "name": "Microsoft Update Assistant"
+      },
+      "title": "Microsoft AutoUpdate（助理）",
+      "category": "helper",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "Microsoft AutoUpdate 中負責留意新版本的後臺部分。",
+      "group": "Microsoft AutoUpdate"
+    },
+    {
+      "match": {
+        "name": "Windows App"
+      },
+      "title": "Windows App",
+      "category": "app",
+      "vendor": "Microsoft",
+      "expectedHigh": false,
+      "description": "微軟的遠端桌面客戶端（原 Remote Desktop）。會話顯示期間 CPU 佔用較高。"
+    },
+    {
+      "match": {
+        "name": "RemoteDesktopManager"
+      },
+      "title": "Remote Desktop Manager",
+      "category": "app",
+      "vendor": "Devolutions",
+      "expectedHigh": false,
+      "description": "Devolutions 用於管理遠端連線與憑據的工具。"
+    },
+    {
+      "match": {
+        "name": "RoyalTSX"
+      },
+      "title": "Royal TSX",
+      "category": "app",
+      "vendor": "Royal Apps",
+      "expectedHigh": false,
+      "description": "用於管理遠端桌面、SSH 和 VNC 連線的工具。"
+    },
+    {
+      "match": {
+        "name": "Messages"
+      },
+      "title": "資訊",
+      "category": "app",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "Apple 的“資訊” App。同步較長的對話記錄或載入附件時會比較忙碌。"
+    },
+    {
+      "match": {
+        "name": "boringNotch"
+      },
+      "title": "boringNotch",
+      "category": "app",
+      "vendor": null,
+      "expectedHigh": false,
+      "description": "第三方 App，把劉海區域變成媒體與控制條。"
+    },
+    {
+      "match": {
+        "name": "DockDoor"
+      },
+      "title": "DockDoor",
+      "category": "app",
+      "vendor": null,
+      "expectedHigh": false,
+      "description": "第三方 App，在滑鼠懸停Dock時顯示視窗預覽。"
+    },
+    {
+      "match": {
+        "name": "logioptionsplus_updater"
+      },
+      "title": "Logi Options+（更新程式）",
+      "category": "helper",
+      "vendor": "Logitech",
+      "expectedHigh": false,
+      "description": "檢查羅技滑鼠與鍵盤軟體的更新。",
+      "group": "logioptionsplus_agent"
+    },
+    {
+      "match": {
+        "name": "system_profiler"
+      },
+      "title": "系統資訊",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "macOS 用來收集硬體與軟體資訊的命令。App 會短暫呼叫它，例如讀取藍牙裝置電量，之後即退出。"
+    },
+    {
+      "match": {
+        "name": "ditto"
+      },
+      "title": "檔案複製",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "macOS 用來復制資料夾並保留權限和後設資料的命令。安裝程式和備份工具會呼叫它，複製完成後即退出。"
+    },
+    {
+      "match": {
+        "name": "oahd"
+      },
+      "title": "Rosetta",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "把 Intel App翻譯成可在 Apple 晶片上執行。僅當此類App開啟時存在，首次啟動時較忙。"
+    },
+    {
+      "match": {
+        "name": "ecosystemd"
+      },
+      "title": "接力與連續互通",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "讓這臺 Mac 與 iPhone、iPad 協同工作：接力、通用剪貼簿、電話與資訊。"
+    },
+    {
+      "match": {
+        "name": "ecosystemanalyticsd"
+      },
+      "title": "連續互通（診斷）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在裝置本機記錄連續互通功能的執行情況。",
+      "group": "ecosystemd"
+    },
+    {
+      "match": {
+        "name": "iconservicesagent"
+      },
+      "title": "App 圖示",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "繪製並快取 App 在Dock、訪達和選單中使用的圖示。"
+    },
+    {
+      "match": {
+        "name": "sharedfilelistd"
+      },
+      "title": "最近使用的專案",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "維護Dock和訪達顯示的最近文稿、個人收藏和登入項列表。"
+    },
+    {
+      "match": {
+        "name": "akd"
+      },
+      "title": "Apple 帳號",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "處理 Apple 帳號登入及相關的安全金鑰。"
+    },
+    {
+      "match": {
+        "name": "coreauthd"
+      },
+      "title": "觸控 ID 與密碼提示",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "顯示要求觸控 ID、密碼或 Apple Watch 的對話方塊。"
+    },
+    {
+      "match": {
+        "name": "suggestd"
+      },
+      "title": "Siri（學習）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "從你輸入和開啟的內容中學習，以便聚焦搜尋和 Siri 給出建議。資料保留在本機。",
+      "group": "Siri"
+    },
+    {
+      "match": {
+        "name": "secinitd"
+      },
+      "title": "App 沙盒準備",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "為每個 App 準備執行所需的沙盒環境，App 啟動時短暫出現。"
+    },
+    {
+      "match": {
+        "name": "storekitagent"
+      },
+      "title": "App 內購買",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "處理在 App 內進行的購買與訂閱。"
+    },
+    {
+      "match": {
+        "name": "PerfPowerServices"
+      },
+      "title": "電池與效能記錄",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "記錄電池健康度和效能資料，供 Apple 診斷和“電池”設定使用。"
+    },
+    {
+      "match": {
+        "name": "systemsoundserverd"
+      },
+      "title": "系統聲音",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "播放提示音和介面音效。"
+    },
+    {
+      "match": {
+        "name": "avatarsd"
+      },
+      "title": "聯絡人圖片",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "準備在資訊、郵件和通訊錄中顯示的聯絡人照片與 Memoji。"
+    },
+    {
+      "match": {
+        "name": "pkd"
+      },
+      "title": "擴充套件登錄檔",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "記錄各 App 提供的擴充套件，例如共享選項、小元件和訪達操作。"
+    },
+    {
+      "match": {
+        "name": "passd"
+      },
+      "title": "錢包",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "管理“錢包”中的卡片與通行證，以及 Apple Pay。"
+    },
+    {
+      "match": {
+        "name": "frauddefensed"
+      },
+      "title": "Apple Pay 欺詐檢查",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "按 Apple 的反欺詐機制核驗支付請求。"
+    },
+    {
+      "match": {
+        "name": "maild"
+      },
+      "title": "郵件（後臺）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在“郵件” App 關閉時仍收取郵件並建立索引。"
+    },
+    {
+      "match": {
+        "name": "bluetoothuserd"
+      },
+      "title": "藍牙（目前使用者）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "藍牙中屬於目前登入使用者的部分，處理配對請求和裝置存取。"
+    },
+    {
+      "match": {
+        "name": "VTEncoderXPCService"
+      },
+      "title": "影片編碼",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "為螢幕錄製、螢幕共享、FaceTime 和影片匯出壓縮影片，期間佔用較高屬正常。"
+    },
+    {
+      "match": {
+        "name": "XProtectBridgeService"
+      },
+      "title": "惡意軟體掃描",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "macOS 內建惡意軟體防護 XProtect 的一部分，在開啟或下載新內容時執行。"
+    },
+    {
+      "match": {
+        "name": "replicatord"
+      },
+      "title": "iCloud 同步",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "透過 iCloud 在這臺 Mac 與你的其他裝置之間同步更改。"
+    },
+    {
+      "match": {
+        "name": "ShareSheetUI"
+      },
+      "title": "共享面板",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "共享內容時出現的面板，僅在開啟期間存在。"
+    },
+    {
+      "match": {
+        "name": "TextThumbnailExtension"
+      },
+      "title": "文字預覽",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "繪製訪達和快速檢視中文字文稿的縮略預覽。"
+    },
+    {
+      "match": {
+        "name": "Downloader"
+      },
+      "title": "App 更新下載（Sparkle）",
+      "category": "helper",
+      "vendor": null,
+      "expectedHigh": false,
+      "description": "為使用 Sparkle 更新框架的 App 下載更新。多個 App 共用這個名稱，因此無法據此判斷是哪一個。"
+    },
+    {
+      "match": {
+        "name": "universalAccessAuthWarn"
+      },
+      "title": "輔助功能權限提示",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "詢問某個 App 是否可以透過輔助功能控制這臺 Mac 的對話方塊，僅在有請求時出現。"
+    },
+    {
+      "match": {
+        "name": "managedappdistributiond"
+      },
+      "title": "受管 App 安裝",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "安裝並更新由僱主裝置管理推送到這臺 Mac 的 App。"
+    },
+    {
+      "match": {
+        "name": "systemmigrationd"
+      },
+      "title": "遷移助理",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "從另一臺 Mac 或備份中複製帳號、App 和檔案。僅在遷移期間存在，且佔用很高。"
+    },
+    {
+      "match": {
+        "name": "voicebankingd"
+      },
+      "title": "個人語音",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": true,
+      "description": "根據“個人語音”輔助功能錄製的內容生成合成語音，僅在 Mac 空閒且接通電源時執行。"
+    },
+    {
+      "match": {
+        "name": "CloudTelemetryService"
+      },
+      "title": "Apple 診斷上傳",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "傳送你同意與 Apple 共享的診斷報告；若未開啟共享，則不會發送任何內容。"
+    },
+    {
+      "match": {
+        "name": "EAUpdaterService"
+      },
+      "title": "配件韌體更新",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "更新已連線配件的韌體，例如 AirPods 和 Apple 鍵盤。"
+    },
+    {
+      "match": {
+        "name": "com.apple.DriverKit.AppleUserECM"
+      },
+      "title": "USB 網路驅動",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "驅動透過 USB 連線的網路介面卡，包括來自 iPhone 的個人熱點共享。"
+    },
+    {
+      "match": {
+        "name": "amsengagementd"
+      },
+      "title": "App Store 推廣",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "處理 App Store 顯示的優惠和訂閱提醒。"
+    },
+    {
+      "match": {
+        "name": "amsondevicestoraged"
+      },
+      "title": "App Store 推廣（本機）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "在本機儲存 App Store 的推廣資料，無需存取伺服器即可決定展示內容。",
+      "group": "amsengagementd"
+    },
+    {
+      "match": {
+        "name": "promotedcontentd"
+      },
+      "title": "App Store 廣告隱私",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "將 App Store 的廣告衡量保留在本機，不向廣告商暴露你的身份。"
+    },
+    {
+      "match": {
+        "name": "adprivacyd"
+      },
+      "title": "廣告隱私",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "管理個性化廣告設定，並將所用識別符號保留在本機。"
+    },
+    {
+      "match": {
+        "name": "homeenergyd"
+      },
+      "title": "家庭（用電）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "為“家庭” App 收集 HomeKit 配件的用電資料。"
+    },
+    {
+      "match": {
+        "name": "AccessibilityVisualsAgent"
+      },
+      "title": "輔助功能（視覺）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "App視覺類輔助功能設定，例如減弱動態效果、提高對比度和指標大小。"
+    },
+    {
+      "match": {
+        "name": "FeatureAccessAgent"
+      },
+      "title": "功能可用性",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "判斷哪些 macOS 功能在你的地區、語言和帳號下可用。"
+    },
+    {
+      "match": {
+        "name": "assistant_cdmd"
+      },
+      "title": "Siri（資料處理）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "管理 Siri 在本機保留的內容以及允許傳送的內容。",
+      "group": "Siri"
+    },
+    {
+      "match": {
+        "name": "com.apple.sbd"
+      },
+      "title": "iCloud 鑰匙串恢復",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "保管用於在新裝置上恢復 iCloud 鑰匙串的託管資料。"
+    },
+    {
+      "match": {
+        "name": "contactsdonationagent"
+      },
+      "title": "通訊錄建議",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "從郵件和資訊中識別姓名與地址，以便通訊錄給出建議。資料保留在本機。"
+    },
+    {
+      "match": {
+        "name": "swcd"
+      },
+      "title": "App 與網站關聯",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "檢查網站授權了哪些 App，用於共享密碼以及可直接在 App 中開啟的連結。"
+    },
+    {
+      "match": {
+        "name": "itunescloudd"
+      },
+      "title": "音樂（雲端資料庫）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "讓“音樂”資料庫與 iCloud 及 Apple Music 保持同步。"
+    },
+    {
+      "match": {
+        "name": "parsecd"
+      },
+      "title": "聚焦搜尋（網路結果）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "取得聚焦搜尋和 Safari 搜尋欄顯示的網路建議，僅在輸入搜尋時活躍。"
+    },
+    {
+      "match": {
+        "name": "AppPredictionIntentsHelperService"
+      },
+      "title": "App 建議",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "根據你的使用習慣判斷接下來該建議哪個 App 或快捷指令。"
+    },
+    {
+      "match": {
+        "name": "transparencyd"
+      },
+      "title": "證書透明度",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "核驗網站出示的證書是否已公開記錄，偽造證書由此被發現。"
+    },
+    {
+      "match": {
+        "name": "findmydeviced"
+      },
+      "title": "查詢",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "讓這臺 Mac 可被查詢，並幫助定位你的其他裝置和 AirTag。"
+    },
+    {
+      "match": {
+        "name": "UsageTrackingAgent"
+      },
+      "title": "螢幕使用時間（記錄）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "記錄 App 和網站的使用時長，供螢幕使用時間報告使用。",
+      "group": "ScreenTimeAgent"
+    },
+    {
+      "match": {
+        "name": "ScreenTimeAgent"
+      },
+      "title": "螢幕使用時間",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "執行你設定的使用限額與停用時間，並在裝置間同步。"
+    },
+    {
+      "match": {
+        "name": "Messages Assistant Extension"
+      },
+      "title": "資訊（Siri）",
+      "category": "helper",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "讓 Siri 代你朗讀和傳送資訊。",
+      "group": "Messages"
+    },
+    {
+      "match": {
+        "name": "IMDPersistenceAgent"
+      },
+      "title": "資訊（儲存）",
+      "category": "helper",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "維護磁碟上的資訊資料庫，包括附件和搜尋。",
+      "group": "Messages"
+    },
+    {
+      "match": {
+        "name": "facetimemessagestored"
+      },
+      "title": "FaceTime 與資訊（儲存）",
+      "category": "helper",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "儲存 FaceTime 與資訊共用的通話記錄和資訊資料。",
+      "group": "Messages"
+    },
+    {
+      "match": {
+        "name": "managedappdistributionagent"
+      },
+      "title": "受管 App 安裝（目前使用者）",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "受管 App 安裝的使用者側部分，負責顯示進度和提示。",
+      "group": "managedappdistributiond"
+    },
+    {
+      "match": {
+        "name": "postersyncd"
+      },
+      "title": "鎖定螢幕海報",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "準備並同步鎖定螢幕和聯絡人海報圖片。"
+    },
+    {
+      "match": {
+        "name": "BackgroundTaskManagementAgent"
+      },
+      "title": "登入項（目前使用者）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "當某個 App 把自己加入登入項或後臺項時顯示通知。",
+      "group": "backgroundtaskmanagementd"
+    },
+    {
+      "match": {
+        "name": "backgroundtaskmanagementd"
+      },
+      "title": "登入與後臺專案",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "維護允許在登入時啟動或在後臺執行的 App 列表，即系統設定中顯示的那份。"
+    },
+    {
+      "match": {
+        "name": "GamePolicyAgent"
+      },
+      "title": "遊戲模式",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "決定何時開啟遊戲模式，讓遊戲在 CPU 和 GPU 上獲得優先順序。"
+    },
+    {
+      "match": {
+        "name": "coreautha"
+      },
+      "title": "觸控 ID 提示（目前使用者）",
+      "category": "security",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "觸控 ID 與密碼對話方塊的使用者側部分。",
+      "group": "coreauthd"
+    },
+    {
+      "match": {
+        "name": "DockHelper"
+      },
+      "title": "Dock（輔助）",
+      "category": "helper",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "負責Dock的部分工作，例如拖放和視窗預覽。",
+      "group": "Dock"
+    },
+    {
+      "match": {
+        "name": "com.apple.Notes.SpotlightIndexExtension"
+      },
+      "title": "聚焦搜尋（備忘錄）",
+      "category": "system",
+      "vendor": "Apple",
+      "expectedHigh": false,
+      "description": "為備忘錄內容建立索引，使其可在聚焦搜尋中被找到。",
+      "group": "Spotlight indexing"
+    }
+  ]
+}

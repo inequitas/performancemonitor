@@ -73,9 +73,16 @@ final class GlossaryStore {
     /// the feature is additive, and a process list without explanations is the
     /// same list this app shipped for its first two versions.
     private static func load() -> ProcessGlossary {
-        let preferred = Locale.preferredLanguages.first.map { String($0.prefix(2)) } ?? "en"
-        // Chinese ships as zh-Hans, everything else as a two-letter code.
-        let candidates = preferred == "zh" ? ["zh-Hans", "en"] : [preferred, "en"]
+        let full = Locale.preferredLanguages.first ?? "en"
+        let preferred = String(full.prefix(2))
+        // Chinese ships as zh-Hans and zh-Hant, everything else as a
+        // two-letter code. Traditional is picked by script (zh-Hant-TW) or by
+        // region (zh-TW, zh-HK, zh-MO); any other Chinese gets Simplified.
+        let isTraditional = full.hasPrefix("zh-Hant")
+            || ["zh-TW", "zh-HK", "zh-MO"].contains { full.hasPrefix($0) }
+        let candidates = preferred == "zh"
+            ? [isTraditional ? "zh-Hant" : "zh-Hans", "en"]
+            : [preferred, "en"]
 
         for code in candidates {
             guard let url = Bundle.main.url(forResource: "glossary.\(code)",

@@ -1,0 +1,10 @@
+/*
+  InfoPlist.strings (zh-Hant)
+  Performance Monitor
+
+  Info.plist 系統提示字串的本地化（權限提示等）。由 build_app.sh
+  複製到 Contents/Resources/zh-Hant.lproj —— 這是標準的 macOS
+  Info.plist 本地化方式，與用於應用內 UI 字串的 SwiftPM 資源包無關。
+*/
+
+"NSBluetoothAlwaysUsageDescription" = "Performance Monitor 會列出你已配對的藍牙裝置及其連線狀態。";
