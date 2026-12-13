@@ -41,22 +41,14 @@ jobs:
       # already done and stores a 2 MB artifact, and neither is worth paying for
       # on every push and pull request. `workflow_dispatch` above is what makes
       # a build available on demand.
-      #
-      # On `beta` it also assembles the "Performance Monitor Beta" variant, so
-      # a tester can try unreleased work without it taking over the stable
-      # app's bundle id and settings. Unsigned here (no private key in CI),
-      # which only matters to the in-app updater: real releases still go
-      # through scripts/release.sh.
       - name: Package app
         if: github.event_name == 'workflow_dispatch'
-        env:
-          BUILD_FLAGS: ${{ github.ref_name == 'beta' && '--beta' || '' }}
-        run: bash build_app.sh $BUILD_FLAGS
+        run: bash build_app.sh
 
       - name: Upload app
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: PerformanceApp-arm64
-          path: dist/*.zip
+          path: dist/PerformanceApp.zip
           if-no-files-found: error
