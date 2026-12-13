@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 # Run by CI, and worth running after editing any glossary file.
 
 GLOSSARY_DIR="Sources/PerformanceApp/Resources/Glossary"
-LANGUAGES=(nl de fr es zh-Hans ja)
+LANGUAGES=(nl de fr es zh-Hans zh-Hant ja)
 
 python3 - "$GLOSSARY_DIR" "${LANGUAGES[@]}" <<'PY'
 import json, sys, pathlib

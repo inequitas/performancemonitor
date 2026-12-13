@@ -1,0 +1,515 @@
+/*
+  Localizable.strings (zh-Hant)
+  Performance Monitor
+
+  鍵約定：英文源字串本身即為尋找鍵（不使用人為的點號識別符號）。
+  格式字串中的 printf 風格佔位符（%.0f、%@ 等）在鍵中保持原樣。
+*/
+
+/* MARK: - Theme (ProcessInfo.ThermalState label) */
+"Nominal" = "正常";
+"Fair" = "還行";
+"Serious" = "嚴重";
+"Critical" = "危急";
+"Unknown" = "未知";
+
+/* MARK: - AlertService */
+"High CPU usage" = "CPU 使用率過高";
+"CPU is at %.0f%%" = "CPU 為 %.0f%%";
+"High memory usage" = "記憶體使用率過高";
+"%.1f / %.0f GB used (%.0f%%)" = "已用 %.1f / %.0f GB（%.0f%%）";
+"Low disk space" = "磁碟空間不足";
+"Only %.1f GB free" = "僅剩 %.1f GB 可用空間";
+"High GPU usage" = "GPU 使用率過高";
+"GPU is at %.0f%%" = "GPU 為 %.0f%%";
+"System running hot" = "系統溫度過高";
+"Thermal pressure: %@" = "熱能壓力：%@";
+
+/* MARK: - MenuBarModels（顯示名稱；rawValue 保持固定用於儲存）*/
+"CPU" = "CPU";
+"Memory" = "記憶體";
+"Network" = "網路";
+"Disk" = "磁碟";
+"GPU" = "GPU";
+"Power" = "功耗";
+"Floating panel" = "浮動面板";
+"A small always-on-top readout, visible over full-screen apps" = "始終置頂的小型讀數面板，在全屏 App 上方也可見";
+"Hide the floating panel" = "隱藏浮動面板";
+"PWR n/a" = "PWR 無";
+"Sparkline" = "迷你圖";
+"Text only" = "僅文字";
+"System" = "系統";
+"Light" = "淺色";
+"Dark" = "深色";
+
+/* MARK: - MetricsEngine（Panel / PingServer 顯示名稱）*/
+"Thermal" = "溫度";
+"GPU & Displays" = "GPU 與顯示器";
+"Battery" = "電池";
+"Bluetooth" = "藍牙";
+"Apple (default)" = "Apple（預設）";
+"Cloudflare (1.1.1.1)" = "Cloudflare (1.1.1.1)";
+"Google (8.8.8.8)" = "Google (8.8.8.8)";
+"Quad9 (9.9.9.9)" = "Quad9 (9.9.9.9)";
+
+/* MARK: - SettingsView：標籤頁 */
+"General" = "通用";
+"Menu Bar" = "選單列";
+"Metrics" = "指標";
+"Alerts" = "提醒";
+"Panels" = "面板";
+"History" = "歷史紀錄";
+"Updates" = "更新";
+
+/* MARK: - SettingsView：通用標籤頁 */
+"Refresh interval" = "重新整理間隔";
+"Appearance" = "外觀";
+"Language" = "語言";
+"Takes effect after relaunch" = "重新啟動後生效";
+"Relaunch Now" = "立即重新啟動";
+"Show in Dock" = "在 Dock 中顯示";
+"Launch at login" = "登入時啟動";
+"Open / close popover" = "開啟/關閉彈出式視窗";
+"Crash Reports" = "崩潰報告";
+"Open Crash Reports Folder" = "開啟崩潰報告資料夾";
+"Processes" = "程序";
+"Top processes shown" = "顯示的程序數量";
+"Support this project ♥" = "支援本專案 ♥";
+"Performance Monitor is free and always will be." = "Performance Monitor 免費,並將永遠免費。";
+
+/* MARK: - SettingsView：選單列標籤頁 */
+"Menu Bar Icons" = "選單列圖示";
+"Drag the handle to reorder. The topmost enabled icon appears rightmost in the menu bar." = "拖曳以調整順序。列表中最上方已啟用的圖示會顯示在選單列最右側。";
+"Colour when above alert threshold" = "超過提醒閾值時變色";
+"Combine into one menu bar item" = "合併為一個選單列項目";
+"Show every enabled metric in a single menu bar icon instead of one icon per metric." = "將所有已啟用的指標顯示在一個選單列圖示中，而不是每個指標一個圖示。";
+"IO" = "IO";
+"Space" = "空間";
+"Text" = "文字";
+"Graph" = "圖表";
+
+/* MARK: - SettingsView：更新標籤頁 */
+"Update notifications are disabled. Enable them in System Settings → Notifications → Performance Monitor." = "更新通知已關閉。請前往「系統設定」→「通知」→「Performance Monitor」中開啟。";
+"Open Settings" = "開啟系統設定";
+"Current version" = "目前版本";
+"Beta channel" = "測試版通道";
+"Also receive beta updates" = "同時接收測試版更新";
+"Beta updates arrive sooner but are tested less." = "測試版更新發布更早，但測試較少。";
+"Beta versions may contain bugs or unfinished features." = "測試版可能包含錯誤或未完成的功能。";
+"Report a problem" = "報告問題";
+"You're currently on a beta version (%@). You can switch back to the latest stable release now." = "你目前使用的是測試版 (%@)。現在可以切換回最新的穩定版本。";
+"Switch to Stable Now" = "立即切換到穩定版";
+"Your settings will be kept." = "你的設定將會保留。";
+"Checking for updates…" = "正在檢查更新…";
+"You're up to date" = "已是最新版本";
+"Checked %@" = "已於 %@ 檢查";
+"v%@ is available" = "v%@ 可用";
+"The app will quit and relaunch after installing." = "安裝後App 將退出並重新啟動。";
+"Update Now" = "立即更新";
+"Downloading…" = "正在下載…";
+"Installing — app will restart shortly…" = "正在安裝 — App 即將重新啟動…";
+"Try Again" = "重試";
+"Check Now" = "立即檢查";
+"Remind me later after" = "稍後提醒我，間隔";
+"1 day" = "1 天";
+"3 days" = "3 天";
+"7 days" = "7 天";
+"14 days" = "14 天";
+
+/* MARK: - SettingsView：指標標籤頁 */
+"Show removable volumes" = "顯示外接磁碟";
+"Fetches from api.ipify.org over HTTPS every 5 min." = "每 5 分鐘透過 HTTPS 從 api.ipify.org 取得一次。";
+"Show public IP" = "顯示公開 IP";
+"Ping server" = "Ping 伺服器";
+
+/* MARK: - SettingsView：提醒標籤頁 */
+"Enable notifications" = "啟用通知";
+"CPU above" = "CPU 超過";
+"Memory above" = "記憶體超過";
+"Disk free below" = "可用磁碟空間低於";
+"GPU above" = "GPU 超過";
+"Thermal pressure" = "熱能壓力";
+"Alert after exceeded for" = "超過閾值持續以下時長後提醒";
+"Off" = "關閉";
+"1 min" = "1 分鐘";
+"2 min" = "2 分鐘";
+"Applies to CPU, GPU and memory. Disk space and thermal alerts always fire immediately." = "適用於 CPU、GPU 和記憶體。磁碟空間和溫度提醒始終立即觸發。";
+"Thermal alerts fire on Serious or Critical. All alerts are rate-limited to once per 5 min." = "溫度提醒在「嚴重」或「危急」級別時觸發。所有提醒每 5 分鐘最多觸發一次。";
+
+/* MARK: - SettingsView：面板標籤頁 */
+"Drag cards to reorder. Tap the eye to show or hide." = "拖曳卡片以調整順序。點按眼睛圖示以顯示或隱藏。";
+
+/* MARK: - SettingsView：歷史紀錄標籤頁 */
+"Save history to disk" = "將歷史紀錄儲存到磁碟";
+"Send a weekly summary on Monday morning" = "週一上午傳送每週摘要";
+"Your week on this Mac" = "你這一週的 Mac";
+"CPU averaged %.0f%%, peaking at %.0f%%." = "CPU 平均 %.0f%%，峰值 %.0f%%。";
+"Memory averaged %.0f%%, peaking at %.0f%%." = "記憶體平均 %.0f%%，峰值 %.0f%%。";
+"Write readings to a JSON file" = "將讀數寫入 JSON 檔案";
+"For status bar tools such as SwiftBar, xbar and SketchyBar. Updated every 5 seconds while the app runs, and deleted when you turn this off." = "供 SwiftBar、xbar、SketchyBar 等選單列工具使用。App 執行期間每 5 秒更新一次，關閉此項時會刪除該檔案。";
+"Open History Window" = "開啟歷史紀錄視窗";
+"Export" = "匯出";
+"Export CSV…" = "匯出 CSV…";
+
+/* MARK: - OnboardingView */
+"Welcome to Performance Monitor" = "歡迎使用 Performance Monitor";
+"This app lives in your menu bar, not the Dock. Look for its icon — CPU, memory, and more — next to the clock at the top of your screen." = "本 App位於選單列，而非 Dock。請在螢幕頂部時鐘旁尋找它的圖示 —— 顯示 CPU、記憶體等資訊。";
+"Click the menu bar icon for a quick overview of CPU, memory, network, disk, and more" = "點按選單列圖示，快速總覽 CPU、記憶體、網路、磁碟等資訊";
+"Open any card for a detailed window with history charts and process breakdowns" = "開啟任意卡片，檢視包含歷史圖表和程序明細的詳情視窗";
+"Choose which metrics show in the menu bar, and whether as text or a live graph" = "選擇選單列中顯示哪些指標，以及以文字還是即時圖表形式顯示";
+"Get notified when CPU, memory, disk space, or temperature cross a threshold you set" = "當 CPU、記憶體、磁碟空間或溫度超過你設定的閾值時收到通知";
+"About permissions" = "關於權限";
+"Performance Monitor will ask for Bluetooth access to show your paired devices and their battery levels, and for notification access to deliver the alerts above. Both are optional — the rest of the app works fully without them." = "Performance Monitor 會請求藍牙存取權限，以顯示你已配對的裝置及其電量；還會請求通知權限，以傳送上述提醒。兩者均為可選 —— 即使不授權，App 的其餘功能也能正常使用。";
+"Get Started" = "開始使用";
+
+/* MARK: - OverviewView */
+"System Overview" = "系統總覽";
+"Settings" = "設定";
+"Quit" = "退出";
+"%@ history" = "%@歷史紀錄";
+"Area" = "面積圖";
+"Gauge" = "儀表盤";
+"Bat" = "Bat";
+"normal" = "正常";
+"warm" = "溫熱";
+"hot" = "炎熱";
+"critical" = "危急";
+"%ld°C, %@" = "%ld°C，%@";
+"free of %ld GB" = "可用，共 %ld GB";
+"%ld percent, charging" = "%ld%%，正在充電";
+"%ld percent, low battery" = "%ld%%，電量不足";
+"%ld percent" = "%ld%%";
+"%.0fW charging" = "%.0fW 充電中";
+"%ldh %ldm to full" = "%ld 小時 %ld 分鐘後充滿";
+"%ldm to full" = "%ld 分鐘後充滿";
+"%ldh %ldm remaining" = "剩餘 %ld 小時 %ld 分鐘";
+"%ldm remaining" = "剩餘 %ld 分鐘";
+"Charging" = "充電中";
+"On Battery" = "使用電池";
+"Chart" = "圖表";
+"Info" = "資訊";
+"No display info" = "無顯示器資訊";
+"main" = "主";
+"VPN active, FortiClient" = "VPN 已啟用，FortiClient";
+"VPN active" = "VPN 已啟用";
+"VPN inactive" = "VPN 未啟用";
+"Connected" = "已連線";
+"%@, primary connection" = "%@，主連線";
+"Disconnected" = "已斷開";
+"Local IP" = "本地 IP";
+"Public IP" = "公開 IP";
+"Looking up…" = "正在尋找…";
+"%ld connected" = "已連線 %ld 個";
+"No devices connected" = "沒有已連線的裝置";
+"%ld percent, low" = "%ld%%，電量低";
+
+/* MARK: - DetailShared */
+"Case" = "充電盒";
+"Resume live updates" = "恢復即時更新";
+"Pause list" = "暫停列表";
+/* Process groups: an app and its helpers shown as one row. */
+"%ld processes" = "%ld 個程序";
+"Show the individual processes" = "顯示各個程序";
+"Hide the individual processes" = "隱藏各個程序";
+"Quit %@ and its helpers" = "退出 %@ 及其輔助程序";
+"This sends a quit signal to all %ld processes in this group. Unsaved work may be lost." = "這會向該組中的全部 %ld 個程序傳送退出訊號。未儲存的工作可能會丟失。";
+"No data captured." = "未採集到資料。";
+"Quit %@" = "退出 %@";
+"Quit %@?" = "要退出 %@ 嗎？";
+"process" = "程序";
+"Cancel" = "取消";
+"This sends a quit signal to the process (PID %ld). Unsaved work may be lost." = "這會向該程序（PID %ld）傳送退出訊號。未儲存的工作可能會丟失。";
+"Wi-Fi signal" = "Wi-Fi 訊號";
+"%@, %ld dBm" = "%@，%ld dBm";
+
+/* MARK: - MemoryDetailView */
+"%@ GB / %@ GB" = "%@ GB / %@ GB";
+"Memory usage history" = "記憶體使用歷史紀錄";
+"App %.1fGB" = "App %.1fGB";
+"Wired %.1fGB" = "固定 %.1fGB";
+"Cmp %.1fGB" = "壓縮 %.1fGB";
+"Swap used: %@ GB" = "已用交換空間：%@ GB";
+"Top Memory" = "記憶體佔用最高";
+
+/* MARK: - Theme（sensorTempSeverityWord —— 額外情況；"normal"/"critical" 與 OverviewView 共用）*/
+"warning" = "警告";
+"elevated" = "偏高";
+
+/* MARK: - BatteryDetailView */
+"Source" = "來源";
+"State" = "狀態";
+"Discharging" = "放電中";
+"Time to full" = "充滿所需時間";
+"Time remaining" = "剩餘時間";
+"%ldh %ldm" = "%ld 小時 %ld 分鐘";
+"Health" = "健康狀況";
+"Capacity %: NominalChargeCapacity ÷ DesignCapacity × 100. This shows how much of the original battery capacity remains.\n\nCycle count: Each full charge/discharge cycle counts as one. Apple considers batteries at peak performance for 1000 cycles (MacBook Pro/Air M-series). After that, capacity may be below 80%.\n\nCondition 'Normal' means the battery is performing within expected parameters. 'Service Recommended' means capacity has dropped significantly and Apple recommends a replacement." = "容量百分比：NominalChargeCapacity ÷ DesignCapacity × 100。表示原始電池容量還剩下多少。\n\n循環次數：每完成一次完整的充放電循環計為一次。Apple 認為電池在 1000 次循環內（MacBook Pro/Air M 系列）都能保持最佳效能。此後容量可能降至 80% 以下。\n\n狀況「正常」表示電池效能在預期範圍內。「建議維修」表示容量已明顯下降，Apple 建議更換電池。";
+"Capacity vs. design" = "容量與設計容量對比";
+"Condition" = "狀況";
+"Cycle count" = "循環次數";
+"Electrical" = "電力";
+"Temperature: Read from AppleSmartBattery IORegistry — no special privileges needed. This is the battery cell temperature, not the CPU temperature.\n\nVoltage: Current battery terminal voltage in volts.\n\nCurrent: Positive = charging (current flowing in). Negative = discharging (current flowing out). Values are in milliamps (mA).\n\nAll values come from the AppleSmartBattery driver which is always accessible without entitlements." = "溫度：從 AppleSmartBattery IORegistry 讀取 —— 無需特殊權限。這是電池電芯溫度，而非 CPU 溫度。\n\n電壓：電池端子目前電壓，單位為伏特。\n\n電流：正值 = 充電（電流流入）。負值 = 放電（電流流出）。單位為毫安（mA）。\n\n所有數值均來自 AppleSmartBattery 驅動，無需 entitlements 即可始終存取。";
+"Input power" = "輸入功率";
+"Draw" = "功耗";
+"Temperature" = "溫度";
+"%@ degrees, %@" = "%@ 度，%@";
+"Voltage" = "電壓";
+"Current" = "電流";
+"%ld mA" = "%ld mA";
+
+/* MARK: - CPUDetailView */
+"CPU usage history" = "CPU 使用歷史紀錄";
+"User %.0f%%" = "使用者 %.0f%%";
+"Sys %.0f%%" = "系統 %.0f%%";
+"Idle %.0f%%" = "空閒 %.0f%%";
+"Load avg: %.2f  %.2f  %.2f  (1 / 5 / 15 min)" = "平均負載：%.2f  %.2f  %.2f （1 / 5 / 15 分鐘）";
+"Per-core" = "各核心";
+"P = Performance cores (faster, higher power). E = Efficiency cores (slower, lower power). macOS assigns which core handles each workload automatically. On Intel Macs all cores are equivalent and show as Core N." = "P = 效能核心（速度更快，功耗更高）。E = 節能核心（速度較慢，功耗更低）。macOS 會自動分配由哪個核心處理各項任務。在 Intel Mac 上，所有核心都是等效的，統一顯示為 Core N。";
+"Core %ld" = "核心 %ld";
+"Thermal Pressure" = "熱能壓力";
+"This is the macOS thermal throttling signal — not an exact temperature reading.\n\n• Nominal: No throttling. System running normally.\n• Fair: Slight throttling may be occurring.\n• Serious: Active throttling. Performance is being reduced to cool the system.\n• Critical: Severe throttling. Immediate action recommended (close apps, remove from enclosed spaces).\n\nExact die temperatures (CPU/GPU) are not readable on Apple Silicon without a privileged kernel extension. macOS blocks SMC access for user-space apps." = "這是 macOS 的熱節流訊號 —— 並非精確的溫度讀數。\n\n• 正常：無節流。系統執行正常。\n• 還行：可能出現輕微節流。\n• 嚴重：正在主動節流。效能正被降低以為系統降溫。\n• 危急：嚴重節流。建議立即採取措施（關閉應用、移出封閉空間）。\n\n在 Apple Silicon 上，若無特權核心擴充套件則無法讀取精確的晶片溫度（CPU/GPU）。macOS 會阻止使用者空間應用存取 SMC。";
+"Top CPU" = "CPU 佔用最高";
+
+/* MARK: - DiskDetailView */
+"Read" = "讀取";
+"Write" = "寫入";
+"Disk read speed history" = "磁碟讀取速度歷史紀錄";
+"Disk write speed history" = "磁碟寫入速度歷史紀錄";
+"Storage" = "儲存空間";
+"SMART OK" = "SMART 正常";
+"Removable" = "外接";
+"%.1f GB used" = "已用 %.1f GB";
+"%.1f GB free" = "可用 %.1f GB";
+"%ld%% wear" = "磨損 %ld%%";
+"%.1f TB written" = "已寫入 %.1f TB";
+"%ld h on" = "已通電 %ld 小時";
+
+/* MARK: - GPUDetailView */
+"GPU utilization percentage is not available through any public macOS API on Apple Silicon. Apple's IOKit SMC interface blocks access to GPU load counters for user-space processes.\n\nThird-party tools that show GPU % use private, entitled APIs or kernel extensions that require special signing. The Metal information shown here (working set size, power mode) is the maximum available through the public API." = "在 Apple Silicon 上，GPU 使用率無法透過任何公開的 macOS API 取得。Apple 的 IOKit SMC 介面會阻止使用者空間程序存取 GPU 負載計數器。\n\n能夠顯示 GPU 使用率的第三方工具，使用的是私有的、需要 entitlement 的 API，或需要特殊簽名的核心擴充套件。此處顯示的 Metal 資訊（工作集大小、電源模式）是透過公開 API 所能取得的最大資訊量。";
+"Location" = "位置";
+"Max working set" = "最大工作集";
+"Power mode" = "電源模式";
+"Low power" = "低功耗";
+"High performance" = "高效能";
+"Displays" = "顯示器";
+"Arrange…" = "排列…";
+"No display info available" = "無可用顯示器資訊";
+"Main" = "主顯示器";
+
+/* MARK: - NetworkDetailView */
+"Throughput" = "吞吐量";
+"Download speed history" = "下載速度歷史紀錄";
+"Upload speed history" = "上傳速度歷史紀錄";
+"Connected — %@" = "已連線 — %@";
+"No connection" = "無連線";
+"VPN" = "VPN";
+"Local IPs are read from the system network interfaces.\n\nVPN is detected by the presence of utun, ppp, or ipsec interfaces.\n\nPublic IP is fetched from api.ipify.org over HTTPS. Only your outbound request is sent — no other data. Refreshed every 5 minutes.\n\nConnectivity check is an HTTPS HEAD request to Apple's captive portal endpoint (captive.apple.com). This respects your system proxy settings. True ICMP ping requires root on macOS, so this is used instead." = "本地 IP 從系統網路介面讀取。\n\nVPN 透過偵測是否存在 utun、ppp 或 ipsec 介面來判斷。\n\n公開 IP 透過 HTTPS 從 api.ipify.org 取得。僅傳送你的外送請求 —— 不包含其他資料。每 5 分鐘重新整理一次。\n\n連線測試是向 Apple 的強制網路認證入口（captive.apple.com）傳送的 HTTPS HEAD 請求，遵循你的系統代理設定。真正的 ICMP ping 在 macOS 上需要 root 權限，因此改用此方式。";
+"Wi-Fi" = "Wi-Fi";
+"Personal Hotspot" = "個人熱點";
+"Signal strength is measured in dBm (decibel-milliwatts) — a negative number where closer to zero is stronger.\n\n• Excellent (−50 dBm or better): Ideal. Full speed, no drops.\n• Good (−50 to −65 dBm): Reliable for video calls and large transfers.\n• Fair (−65 to −75 dBm): Usable but may slow down. Consider moving closer to your router.\n• Weak (below −75 dBm): Prone to disconnects and slow speeds.\n\nRead from CoreWLAN — same source as the macOS menu bar WiFi indicator." = "訊號強度以 dBm（分貝毫瓦）為單位 —— 數值為負，越接近零表示訊號越強。\n\n• 極佳（−50 dBm 或更強）：理想狀態。全速執行，不掉線。\n• 良好（−50 至 −65 dBm）：適合視訊通話和大檔案傳輸。\n• 一般（−65 至 −75 dBm）：可用，但可能變慢。建議靠近路由器。\n• 弱（低於 −75 dBm）：容易掉線，速度較慢。\n\n從 CoreWLAN 讀取 —— 與 macOS 選單列 Wi-Fi 指示圖示使用相同的資料來源。";
+"Connectivity Check" = "連線測試";
+"%ld milliseconds, %@" = "%ld 毫秒，%@";
+"good" = "良好";
+"fair" = "一般";
+"poor" = "較差";
+"Timeout" = "超時";
+"Ping latency history" = "Ping 延遲歷史紀錄";
+"Top Network Usage" = "網路佔用最高";
+/* Listening ports and open connections. */
+"Listening Ports" = "正在監聽的連接埠";
+"Nothing is listening." = "沒有任何連接埠在監聽。";
+"Open Connections" = "已建立的連線";
+"No open connections." = "沒有已建立的連線。";
+"%ld connections" = "%ld 個連線";
+"Ports this Mac is accepting connections on. This reports only; it does not block anything, which is a firewall's job.\n\nWithout an administrator password macOS does not reveal the open files of processes owned by other users, so system services run by root are missing. This is the same limit `lsof` has without `sudo`, and it shows the same ports." = "這臺 Mac 正在接受連線的連接埠。此處只做報告，不會攔截任何內容，攔截是防火牆的職責。\n\n沒有管理員密碼時，macOS 不會顯示其他使用者所屬程序開啟的檔案，因此以 root 執行的系統服務不會出現。這與 `lsof` 在不加 `sudo` 時的限制相同，顯示的連接埠也一樣。";
+"Measuring…" = "正在測量…";
+"primary connection" = "主連線";
+"Subnet" = "子網";
+"Gateway" = "閘道器";
+
+/* MARK: - BluetoothDetailView */
+"Paired devices are read from the IOBluetooth framework — all devices you have ever paired, whether connected or not.\n\nBattery percentage is read from the IOHIDDevice registry for devices that expose it (Apple peripherals: AirPods, Magic Mouse, Magic Keyboard, etc.). Third-party peripherals may not expose battery data." = "已配對裝置從 IOBluetooth 框架讀取 —— 包含你曾經配對過的所有裝置，無論目前是否已連線。\n\n電量百分比從 IOHIDDevice 登錄檔中讀取，僅適用於提供此資訊的裝置（Apple 外設：AirPods、巧控滑鼠、巧控鍵盤等）。第三方外設可能不會提供電量資料。";
+"Bluetooth Access Required" = "需要藍牙存取權限";
+"Access was denied. Go to System Settings → Privacy & Security → Bluetooth to enable it." = "存取權限已被拒絕。請前往「系統設定」→「隱私權與安全性」→「藍牙」中開啟。";
+"Allow Performance Monitor to read your paired Bluetooth devices." = "允許 Performance Monitor 讀取你已配對的藍牙裝置。";
+"Open Privacy Settings" = "開啟隱私設定";
+"Grant Bluetooth Access" = "授予藍牙存取權限";
+"No paired devices found." = "未找到已配對的裝置。";
+"Not connected" = "未連線";
+"connected" = "已連線";
+"not connected" = "未連線";
+
+/* Added during localization completion pass */
+"Airflow" = "氣流";
+"App bundle not found inside downloaded archive." = "在下載的壓縮包中未找到 App 包。";
+"Could not read release info from GitHub." = "無法從 GitHub 讀取發行版資訊。";
+"Download failed — server returned an error." = "下載失敗 —— 伺服器返回了錯誤。";
+"Failed to unzip the downloaded archive." = "解壓下載的壓縮包失敗。";
+"Fan speed is read from the SMC via IOKit.\n\nActual: current measured RPM.\nMin/Max: hardware-defined speed range for this fan.\nAirflow: intake air temperature sensor near each fan." = "風扇轉速透過 IOKit 從 SMC 讀取。\n\n實際：目前測得的轉速（RPM）。\n最小/最大：該風扇由硬體定義的轉速範圍。\n氣流：每個風扇附近的進氣溫度感測器。";
+"Fans" = "風扇";
+"GPU usage history" = "GPU 使用歷史紀錄";
+"Install failed: %@" = "安裝失敗：%@";
+"Loading…" = "正在載入…";
+"Network error: %@" = "網路錯誤：%@";
+"No temperature sensors found for this Mac model." = "此 Mac 型號未找到溫度感測器。";
+"Performance Monitor Update" = "Performance Monitor 更新";
+"Range" = "範圍";
+"Read from the System Management Controller (SMC) via IOKit.\n\nCPU and GPU values shown are averages across all cluster sensors. Tap a row to expand individual readings.\n\nBattery temperature is read from the AppleSmartBattery IORegistry entry." = "透過 IOKit 從系統管理控制器（SMC）讀取。\n\n顯示的 CPU 和 GPU 數值是所有簇感測器的平均值。點按一行可展開各個讀數。\n\n電池溫度從 AppleSmartBattery IORegistry 條目中讀取。";
+"Remind Me Later" = "稍後提醒我";
+"Skip This Version" = "跳過此版本";
+"Speed" = "轉速";
+"Temperatures" = "溫度";
+"Thermal & Fans" = "溫度與風扇";
+"Trackpad" = "觸控式軌跡板";
+"True Tone" = "原彩顯示";
+"Update aborted — could not download the signature file." = "更新已中止 —— 無法下載簽名檔案。";
+"Update aborted — could not locate the signature file." = "更新已中止 —— 找不到簽名檔案。";
+"Update aborted — internal verification key is invalid." = "更新已中止 —— 內部驗證金鑰無效。";
+"Update aborted — signature is missing or unreadable. This release cannot be verified." = "更新已中止 —— 簽名缺失或無法讀取。此版本無法透過驗證。";
+"Update aborted — the download failed signature verification and may have been tampered with." = "更新已中止 —— 下載內容未透過簽名驗證，可能已被篡改。";
+"Update refused — download is not served from a trusted GitHub host." = "更新已拒絕 —— 下載內容並非來自受信任的 GitHub 主機。";
+"Version %@ is available — you're on %@." = "版本 %@ 現已可用 —— 你目前使用的是 %@。";
+"above alert threshold" = "高於提醒閾值";
+"below alert threshold" = "低於提醒閾值";
+"well above alert threshold" = "遠高於提醒閾值";
+"well below alert threshold" = "遠低於提醒閾值";
+"macOS reports four thermal pressure levels:\n\n• Nominal — system operating normally.\n• Fair — some power reduction to prevent overheating.\n• Serious — significant throttling in effect.\n• Critical — aggressive throttling; performance severely impacted.\n\nThis is read from ProcessInfo.thermalState — the same value macOS uses internally to throttle workloads." = "macOS 會報告四種熱能壓力級別：\n\n• 正常 —— 系統執行正常。\n• 還行 —— 略微降低功耗以防止過熱。\n• 嚴重 —— 正在進行明顯節流。\n• 危急 —— 強力節流；效能受到嚴重影響。\n\n此資料讀取自 ProcessInfo.thermalState —— 與 macOS 內部用於對工作負載進行節流的數值相同。";
+
+/* MARK: - ThermalDetailView power (roadmap 1.2a) */
+"Power" = "功耗";
+"System Power" = "系統功耗";
+"System Power is the whole-machine draw read from the System Management Controller (SMC).\n\nThe per-component values (CPU, GPU, Neural Engine, Memory) come from Apple's on-chip energy counters (IOReport) and cover only those blocks of the SoC." = "系統功耗是透過系統管理控制器（SMC）讀取的整機功耗。\n\n各元件數值（CPU、GPU、神經網路引擎、記憶體）來自 Apple 晶片上的能耗計數器（IOReport），僅涵蓋 SoC 的這些模組。";
+"CPU Power" = "CPU 功耗";
+"GPU Power" = "GPU 功耗";
+"Neural Engine" = "神經網路引擎";
+"Memory Power" = "記憶體功耗";
+
+/* MARK: - NetworkDetailView data usage (roadmap 1.2b) */
+"Data Usage" = "資料用量";
+"Tracks bytes transferred over physical Wi-Fi/Ethernet interfaces only — VPN and other virtual interfaces are excluded so their tunneled traffic isn't counted twice.\n\nMeasurement starts the moment this feature first ran on this Mac; there is no data from before that." = "僅統計透過物理 Wi-Fi/乙太網路介面傳輸的位元組數——VPN 及其他虛擬介面會被排除，以避免隧道流量被重複計算。\n\n統計從此功能在本 Mac 上首次執行時開始；此前沒有資料。";
+"Reset Statistics" = "重置統計";
+"Today" = "今天";
+"This Week" = "本週";
+"This Month" = "本月";
+"Tracking since %@" = "自 %@ 起統計";
+"Reset data usage statistics?" = "重置資料用量統計？";
+"Reset" = "重置";
+"This clears all recorded download and upload totals. This cannot be undone." = "這將清除所有已記錄的下載和上傳總量。此操作無法撤銷。";
+
+/* MARK: - HistoryWindow (roadmap 1.3a part 2) */
+"1 Hour" = "1 小時";
+"24 Hours" = "24 小時";
+"7 Days" = "7 天";
+"30 Days" = "30 天";
+"Period" = "時間段";
+"Refresh" = "重新整理";
+"Download" = "下載";
+"Upload" = "上傳";
+"Disk Read" = "磁碟讀取";
+"Disk Write" = "磁碟寫入";
+"Go to Settings" = "前往設定";
+"Enable \"%@\" in Settings to record history." = "在設定中啟用「%@」以記錄歷史紀錄。";
+
+/* MARK: - HistoryWindow weekly summary (roadmap 1.3b) */
+"%@ — avg %@, peak %@ (%@)" = "%@ — 平均 %@，峰值 %@（%@）";
+
+/* MARK: - About tab */
+"About" = "關於";
+"Links" = "連結";
+"Website" = "網站";
+"GitHub (Source Code)" = "GitHub（原始碼）";
+"Report a Problem" = "反饋問題";
+"Support" = "支援";
+"Sponsor on GitHub" = "在 GitHub 上贊助";
+"Buy Me a Coffee (Ko-fi)" = "請我喝咖啡（Ko-fi）";
+"Version %@" = "版本 %@";
+"Beta" = "Beta";
+"Performance Monitor" = "Performance Monitor";
+"A lightweight, open-source system monitor for your Mac's menu bar." = "一款輕量級的開源系統監控工具，顯示在 Mac 選單列中。";
+"MIT Licensed" = "MIT 許可";
+
+/* MARK: - Accessibility */
+"Move Up" = "上移";
+"Move Down" = "下移";
+"Move Earlier" = "前移";
+"Move Later" = "後移";
+
+
+/* MARK: - Onboarding tour (1.2c) */
+"Skip" = "跳過";
+"Back" = "上一步";
+"Next" = "下一步";
+"It lives up here, in your menu bar." = "它就在上方的選單列裡。";
+"What shows in your menu bar?" = "選單列顯示哪些內容？";
+"Pick the metrics you want to see. You can fine-tune these anytime in Settings." = "選擇你想檢視的指標。隨時可在「設定」中微調。";
+"Live preview" = "即時預覽";
+"Nothing selected — pick at least one metric above." = "未選擇任何項 — 請在上方至少選擇一個指標。";
+"Your at-a-glance overview" = "一目瞭然的總覽";
+"One click on the menu bar icon opens a compact overview of everything at once." = "單擊選單列圖示即可開啟所有資訊的緊湊總覽。";
+"Open the overview" = "開啟總覽";
+"Couldn't open it automatically — click the app's icon in your menu bar to see it." = "無法自動開啟 — 請點選選單列中的應用圖示檢視。";
+"Click any card for a detailed window." = "點選任意卡片可開啟詳細視窗。";
+"Get a heads-up (optional)" = "獲得提醒（可選）";
+"Optionally get a notification when something needs your attention. You can skip this entirely." = "可選擇在有情況需要關注時收到通知。你完全可以跳過此步驟。";
+"Enable alerts" = "啟用提醒";
+"Notify me when CPU is above" = "當 CPU 高於以下值時通知我";
+"Fine-tune memory, disk, GPU and thermal alerts later in Settings." = "稍後可在「設定」中微調記憶體、磁碟、GPU 和溫度提醒。";
+"You're all set" = "一切就緒";
+"A couple of optional permissions, and you're ready to go." = "只需幾項可選權限，即可開始使用。";
+"Getting started" = "開始使用";
+"Show the welcome tour again" = "再次顯示歡迎導覽";
+"Show Tour" = "顯示導覽";
+"Top Disk Usage" = "磁碟佔用最高";
+"Shows combined read and write throughput for processes running under your user account.\n\nWithout administrator privileges macOS only reports disk activity for your own processes, so system processes are not listed and this is not a complete, system-wide ranking." = "顯示在你的使用者帳號下執行的程序的讀寫合計吞吐量。\n\n沒有管理員權限時，macOS 僅報告你自己程序的磁碟活動，因此係統程序不會列出，這並非完整的全系統排名。";
+
+/* MARK: - Process glossary */
+"What is %@?" = "%@ 是什麼？";
+"High usage is normal for this one." = "此程序佔用較高屬於正常。";
+
+/* MARK: - Verdict banner */
+"All quiet." = "一切正常。";
+/* History: what happened to the machine, marked on the graphs. */
+"Went to sleep, %@" = "進入睡眠，%@";
+"Woke up, %@" = "喚醒，%@";
+"Woke up because %1$@, %2$@" = "因%1$@而喚醒，%2$@";
+"Started throttling, %@" = "開始降頻，%@";
+"the lid was opened" = "掀開上蓋";
+"the keyboard or trackpad was used" = "使用了鍵盤或觸控式軌跡板";
+"the power button was pressed" = "按下了電源鍵";
+"network activity" = "有網路活動";
+"a scheduled task" = "排程工作";
+"Running hot, so macOS is slowing things down to cool off." = "溫度偏高，macOS 正在降速以散熱。";
+"Warm enough that macOS has started slowing things down." = "溫度已足夠高，macOS 已開始降速。";
+"Memory is short, so the Mac is shuffling %.1f GB between memory and disk." = "記憶體吃緊，Mac 正在記憶體與磁碟之間來回搬運 %.1f GB。";
+"%@ is using %.0f%% of the CPU." = "%@ 正在佔用 %.0f%% 的 CPU。";
+"CPU is at %.0f%%, spread across several processes." = "CPU 佔用 %.0f%%，分散在多個程序上。";
+"Only %.1f GB left on the startup disk." = "啟動磁碟僅剩 %.1f GB。";
+"%ld things worth a look." = "有 %ld 項值得關注。";
+/* Advice: what the reader can do about each finding. */
+"Everything will run slower until it cools down. Check what is driving the heat, and give the machine some air if it is on a soft surface." = "降溫之前一切都會變慢。看看是什麼產生了熱量；如果機器放在柔軟表面上，請讓它通風。";
+"That shuffling is what makes a Mac feel slow. Quitting apps you are not using will free memory; Top Memory shows which are holding the most." = "這種來回搬運正是讓 Mac 變慢的原因。退出不用的 App 可以釋放記憶體；Top Memory 會顯示哪些佔用最多。";
+"%@ Being busy is normal for this one." = "%@ 佔用較高對它來說是正常的。";
+"If you did not start it and it stays busy while you are doing nothing, it may be stuck. Top CPU lets you quit it." = "如果不是你啟動的，而且在你什麼都不做時仍然繁忙，它可能已經卡住。可以在 Top CPU 中退出它。";
+"No single process is responsible. Top CPU in the CPU window shows how it is divided." = "沒有單獨某個程序是主因。CPU 視窗中的 Top CPU 會顯示佔用分佈。";
+"Not a problem by itself: macOS uses spare memory as cache and frees it when something needs it. It only matters once swap starts growing." = "這本身不是問題：macOS 會把空閒記憶體用作快取，需要時再釋放。只有當交換空間開始增長時才需要注意。";
+"macOS needs free space to work properly. Emptying the Bin and checking Storage in System Settings is the usual fix." = "macOS 需要可用空間才能正常工作。清倒廢紙簍並在系統設定的儲存空間中檢視，通常就能解決。";
+"Show details" = "顯示詳情";
+"Hide details" = "隱藏詳情";
+"Open %@" = "開啟%@";
+"Memory is %.0f%% full." = "記憶體已使用 %.0f%%。";
+
+/* Overview warnings and physical memory accounting */
+"Overview warnings" = "總覽提示";
+"Show overview warnings" = "顯示總覽提示";
+"Controls warnings in the overview. Notification alerts are configured separately below." = "控制總覽中的提示。通知提醒可在下方單獨設定。";
+"Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure." = "已用：應用＋連線＋壓縮。不包括可回收的檔案快取。\n\n應用：匿名記憶體減去可清除的頁面。\n\n連線：核心和驅動程式鎖定在RAM中的記憶體。\n\n壓縮：儲存壓縮頁面所佔用的物理RAM。\n\n交換：儲存在磁碟上的記憶體。僅有交換空間佔用並不意味著目前存在記憶體壓力。";
+"Enable all alerts" = "啟用所有提醒";
+"Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved." = "關閉後將停用總覽提示、閾值顏色和通知提醒，並保留各項設定。";
+
+/* Memory pressure menu bar metric */
+"Memory Pressure" = "記憶體壓力";
+"Memory pressure: %@" = "記憶體壓力：%@";
+"Normal" = "正常";
+"Warning" = "警告";
+"Dot" = "圓點";
+"Dot + label" = "圓點＋文字";
