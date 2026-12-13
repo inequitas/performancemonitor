@@ -27,6 +27,8 @@ A lightweight macOS menu bar app that gives you real-time system metrics at a gl
 
 ## What's new
 
+**v1.4.0** — memory used was wrong in both directions: reclaimable file cache was counted as used, and compressed memory was left out. It now reports app plus wired plus compressed, the way Activity Monitor does, so your figure may move either way and the history shows a step where the correction begins. Fixed by [@szkocot](https://github.com/szkocot). Also new: one master switch for every performance warning, and the overview warnings can be turned off on their own or per topic.
+
 **v1.3.1** — the menu bar readout was drawn in white whatever the menu bar looked like, so it was unreadable on a light one and never followed a theme change. It is now drawn the way system status items are, and macOS retints it per appearance. Found and fixed by [@aleksanderprokofiev-cmd](https://github.com/aleksanderprokofiev-cmd). The Shortcuts actions that v1.3.0 announced never ran and have been withdrawn; the [changelog](CHANGELOG.md) explains why.
 
 **v1.3.0**
