@@ -192,7 +192,8 @@ If it saves you the price of a paid alternative, consider [sponsoring on GitHub]
 ---
 
 ### Menu Bar
-- Configurable metric: CPU, Memory, Network, or Disk
+- Configurable metrics: CPU, Memory, Network, Disk, GPU, Power, and Memory Pressure
+- **Memory Pressure** (off by default) shows what macOS itself reports, as a green / yellow / red dot like Activity Monitor's pressure graph, optionally with the state as a word. Hovering spells it out ("Memory pressure: Warning"), and VoiceOver reads it
 - Two display styles: **Sparkline** (mini live chart + current value) or **Text only**
 - Sparkline shows the last 30 seconds of history, updated every second
 

@@ -506,3 +506,11 @@
 "Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure." = "Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure.";
 "Enable all alerts" = "Enable all alerts";
 "Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved." = "Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved.";
+
+/* Memory pressure menu bar metric */
+"Memory Pressure" = "Memory Pressure";
+"Memory pressure: %@" = "Memory pressure: %@";
+"Normal" = "Normal";
+"Warning" = "Warning";
+"Dot" = "Dot";
+"Dot + label" = "Dot + label";

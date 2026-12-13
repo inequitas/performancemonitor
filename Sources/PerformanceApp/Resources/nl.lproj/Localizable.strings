@@ -506,3 +506,11 @@
 "Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure." = "Gebruikt: App + vastgezet + gecomprimeerd. Vrij te maken bestandscache telt niet mee.\n\nApp: Anoniem geheugen min wisbare pagina’s.\n\nVastgezet: Geheugen dat door de kernel en stuurprogramma’s in RAM is vergrendeld.\n\nGecomprimeerd: Fysiek RAM voor de opslag van gecomprimeerde pagina’s.\n\nSwap: Geheugen op schijf. Swapgebruik alleen betekent niet dat er momenteel geheugendruk is.";
 "Enable all alerts" = "Alle waarschuwingen inschakelen";
 "Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved." = "Schakel uit om overzichtswaarschuwingen, drempelkleuren en meldingen uit te schakelen. Individuele keuzes blijven behouden.";
+
+/* Memory pressure menu bar metric */
+"Memory Pressure" = "Geheugendruk";
+"Memory pressure: %@" = "Geheugendruk: %@";
+"Normal" = "Normaal";
+"Warning" = "Waarschuwing";
+"Dot" = "Stip";
+"Dot + label" = "Stip + label";

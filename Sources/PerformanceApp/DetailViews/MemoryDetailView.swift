@@ -38,6 +38,17 @@ struct MemoryDetailView: View {
                     }
                     Text(String(format: String(localized: "Swap used: %@ GB"), String(format: "%.2f", engine.swapUsedGB)))
                         .font(.caption).foregroundStyle(.secondary)
+                    // What macOS says about memory, which used GB alone cannot:
+                    // a full RAM is normal, pressure is not. The word sits
+                    // beside the dot so colour is never the only signal.
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(Color(nsColor: engine.memoryPressure.nsColor))
+                            .frame(width: 8, height: 8)
+                            .accessibilityHidden(true)
+                        Text(String(format: String(localized: "Memory pressure: %@"), engine.memoryPressure.displayName))
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
                 }
             }
 

@@ -35,6 +35,9 @@ final class MetricsEngine: ObservableObject {
     /// 4 critical. Unlike `swapUsedGB`, which is a standing total left over from
     /// whenever memory was last tight, this describes the present.
     @Published var memoryPressureLevel: Int = 1
+
+    /// `memoryPressureLevel` as a state, for display.
+    var memoryPressure: MemoryPressure { MemoryPressure(kernelLevel: memoryPressureLevel) }
     /// Pages moving between memory and disk per second. Non-zero means paging is
     /// happening now, which is the part that makes a machine feel slow.
     @Published var swapPagesPerSecond: Double = 0
@@ -449,6 +452,8 @@ final class MetricsEngine: ObservableObject {
         case .disk:    return Array((settings.diskSparklineWrite ? diskWriteHistory : diskReadHistory).suffix(30))
         case .gpu:     return Array(gpuHistory.suffix(30))
         case .power:   return Array(powerHistory.suffix(30))
+        // A three-state signal has no useful line to draw; it is shown as a dot.
+        case .memoryPressure: return []
         }
     }
 
@@ -464,6 +469,8 @@ final class MetricsEngine: ObservableObject {
         case .disk:    return String(format: "%.0fK", settings.diskSparklineWrite ? diskWriteKBps : diskReadKBps)
         case .gpu:     return String(format: "%.0f%%", gpuUsagePercent)
         case .power:   return systemPowerWatts.map { String(format: "%.0fW", $0) } ?? "—"
+        // The short word drawn beside the dot in "Dot + label" mode.
+        case .memoryPressure: return memoryPressure.displayName
         }
     }
 
@@ -477,6 +484,9 @@ final class MetricsEngine: ObservableObject {
                            : String(format: "DSK %.1fG", diskFreeGB)
         case .gpu:     return String(format: "GPU %.0f%%", gpuUsagePercent)
         case .power:   return systemPowerWatts.map { String(format: "PWR %.0fW", $0) } ?? String(localized: "PWR n/a")
+        // Never drawn (the dot is): this is the spoken label and the tooltip,
+        // so colour is never the only way to read the state.
+        case .memoryPressure: return String(format: String(localized: "Memory pressure: %@"), memoryPressure.displayName)
         }
     }
 
@@ -503,6 +513,10 @@ final class MetricsEngine: ObservableObject {
         // No alert threshold is configured for watts, so it is never coloured,
         // the same as network.
         case .power:
+            return (.normal, nil)
+        // Pressure carries its own colour (macOS decides the level, not a
+        // user threshold), so it never counts as a threshold alert.
+        case .memoryPressure:
             return (.normal, nil)
         case .cpu:
             let threshold = alerts.cpuEnabled ? alerts.cpuThreshold : nil

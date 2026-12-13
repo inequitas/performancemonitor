@@ -1,4 +1,6 @@
 import SwiftUI
+import AppKit
+import PerformanceAppCore
 
 // UI-domain types for the extra menu-bar item and app-wide appearance.
 // Extracted from MetricsEngine.swift in the Part-A decomposition. These keep
@@ -15,6 +17,10 @@ enum MenuBarMetric: String, CaseIterable, Identifiable, Codable, Transferable {
     /// costs an extra SMC read on every tick, so nobody pays for it unless
     /// they ask.
     case power = "Power"
+    /// What macOS reports about memory pressure: normal, warning or critical,
+    /// drawn as a green/yellow/red dot. Off by default. Costs nothing extra:
+    /// the memory sampler already reads the level every tick.
+    case memoryPressure = "Memory Pressure"
     var id: String { rawValue }
     // Display-only localized label. `rawValue` stays the fixed English form
     // used for persistence (UserDefaults) and must never be localized.
@@ -26,6 +32,7 @@ enum MenuBarMetric: String, CaseIterable, Identifiable, Codable, Transferable {
         case .disk:    return String(localized: "Disk")
         case .gpu:     return String(localized: "GPU")
         case .power:   return String(localized: "Power")
+        case .memoryPressure: return String(localized: "Memory Pressure")
         }
     }
     var icon: String {
@@ -36,6 +43,7 @@ enum MenuBarMetric: String, CaseIterable, Identifiable, Codable, Transferable {
         case .disk:    return "internaldrive"
         case .gpu:     return "rectangle.3.group"
         case .power:   return "bolt"
+        case .memoryPressure: return "gauge.with.dots.needle.33percent"
         }
     }
     var color: Color {
@@ -46,10 +54,32 @@ enum MenuBarMetric: String, CaseIterable, Identifiable, Codable, Transferable {
         case .disk:    return MetricTheme.disk
         case .gpu:     return MetricTheme.gpu
         case .power:   return MetricTheme.networkUp
+        case .memoryPressure: return MetricTheme.memory
         }
     }
     static var transferRepresentation: some TransferRepresentation {
         ProxyRepresentation(exporting: \.rawValue) { MenuBarMetric(rawValue: $0) ?? .cpu }
+    }
+}
+
+extension MemoryPressure {
+    /// Localized state word: the "Dot + label" menu-bar text, and the value in
+    /// "Memory pressure: %@". The colour follows Activity Monitor's graph.
+    var displayName: String {
+        switch self {
+        case .normal:   return String(localized: "Normal")
+        case .warning:  return String(localized: "Warning")
+        case .critical: return String(localized: "Critical")
+        }
+    }
+
+    /// Dot colour in the menu bar and the Memory view.
+    var nsColor: NSColor {
+        switch self {
+        case .normal:   return .systemGreen
+        case .warning:  return .systemYellow
+        case .critical: return .systemRed
+        }
     }
 }
 

@@ -134,13 +134,7 @@ extension SnapshotWriter.Snapshot {
             memoryPercent: engine.memoryTotalGB > 0
                 ? engine.memoryUsedGB / engine.memoryTotalGB * 100 : 0,
             swapUsedGB: engine.swapUsedGB,
-            memoryPressure: {
-                switch engine.memoryPressureLevel {
-                case 4:  return "critical"
-                case 2:  return "warning"
-                default: return "normal"
-                }
-            }(),
+            memoryPressure: engine.memoryPressure.identifier,
             diskFreeGB: engine.diskFreeGB,
             diskTotalGB: engine.diskTotalGB,
             downloadKBps: engine.downloadSpeedKBps,

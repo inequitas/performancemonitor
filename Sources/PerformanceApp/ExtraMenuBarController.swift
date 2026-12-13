@@ -167,15 +167,19 @@ final class ExtraMenuBarController: NSObject {
         // menu-bar appearance (black on a light bar, white on a dark one).
         // With no alert the strip is fully template and macOS handles both
         // appearances by itself. Severity feeds `renderKey`, so the switch
-        // between the two modes always re-renders.
+        // between the two modes always re-renders. Memory pressure is always
+        // coloured (its dot is green when all is well), so with it on the strip
+        // is never template either.
         let anyAlert = settings.menuBarThresholdColor
             && enabledMetrics.contains { engine.thresholdStatus(for: $0).severity != .normal }
-        let tint: MenuBarRenderer.Tint = anyAlert ? .dynamic : .template
+        let anyColoured = anyAlert || enabledMetrics.contains(.memoryPressure)
+        let tint: MenuBarRenderer.Tint = anyColoured ? .dynamic : .template
         let images = enabledMetrics.reversed().map {
             makeImage(for: $0, style: settings.styleFor($0), engine: engine, tint: tint, appearance: barAppearance)
         }
         combinedStatusItem?.button?.image = images.isEmpty ? nil : MenuBarRenderer.combinedImage(from: images, appearance: barAppearance)
         combinedStatusItem?.button?.setAccessibilityLabel(accessibilityLabel(for: enabledMetrics, engine: engine))
+        combinedStatusItem?.button?.toolTip = toolTip(for: enabledMetrics, engine: engine)
     }
 
     /// One NSStatusItem per enabled metric, in `menuBarOrder`, so a menu-bar
@@ -205,10 +209,19 @@ final class ExtraMenuBarController: NSObject {
             item.button?.image = makeImage(for: metric, style: settings.styleFor(metric), engine: engine,
                                            appearance: item.button?.effectiveAppearance)
             item.button?.setAccessibilityLabel(accessibilityLabel(for: [metric], engine: engine))
+            item.button?.toolTip = toolTip(for: [metric], engine: engine)
         }
     }
 
-    /// Hash of every value `makeImage` and `accessibilityLabel` read. Must be
+    /// Hover text. Only memory pressure has one: its dot is the one slot whose
+    /// meaning rests on colour, so hovering spells the state out
+    /// ("Memory pressure: Warning"). Everything else already shows its value.
+    /// Reads only `textOnlyLabel`, which `renderKey` hashes.
+    private func toolTip(for metrics: [MenuBarMetric], engine: MetricsEngine) -> String? {
+        metrics.contains(.memoryPressure) ? engine.textOnlyLabel(for: .memoryPressure) : nil
+    }
+
+    /// Hash of every value `makeImage`, `accessibilityLabel` and `toolTip` read. Must be
     /// kept in step with those two methods — anything they consult belongs here.
     /// - Parameter appearance: The menu bar's own look, hashed so a theme flip
     ///   re-renders on its own. Only the non-template path needs it (a template
@@ -287,6 +300,7 @@ final class ExtraMenuBarController: NSObject {
             history: engine.sparklineHistory(for: metric),
             severity: severity,
             isDiskSpace: isDiskSpace,
+            pressure: engine.memoryPressure,
             tint: tint,
             appearance: appearance
         )

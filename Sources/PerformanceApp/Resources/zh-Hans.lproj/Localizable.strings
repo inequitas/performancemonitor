@@ -505,3 +505,11 @@
 "Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure." = "已用：应用＋联动＋压缩。不包括可回收的文件缓存。\n\n应用：匿名内存减去可清除的页面。\n\n联动：内核和驱动程序锁定在RAM中的内存。\n\n压缩：存储压缩页面所占用的物理RAM。\n\n交换：存储在磁盘上的内存。仅有交换空间占用并不意味着当前存在内存压力。";
 "Enable all alerts" = "启用所有提醒";
 "Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved." = "关闭后将停用概览警告、阈值颜色和通知提醒，并保留各项设置。";
+
+/* Memory pressure menu bar metric */
+"Memory Pressure" = "内存压力";
+"Memory pressure: %@" = "内存压力：%@";
+"Normal" = "正常";
+"Warning" = "警告";
+"Dot" = "圆点";
+"Dot + label" = "圆点＋文字";

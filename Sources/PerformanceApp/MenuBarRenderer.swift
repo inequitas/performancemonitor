@@ -154,8 +154,20 @@ enum MenuBarRenderer {
                       history: [Double],
                       severity: ThresholdSeverity,
                       isDiskSpace: Bool,
+                      pressure: MemoryPressure = .normal,
                       tint: Tint = .template,
                       appearance: NSAppearance? = nil) -> NSImage {
+        if metric == .memoryPressure {
+            let img = rendered(in: appearance) {
+                drawPressure(pressure,
+                             label: effectiveStyle == .text ? sparkText : nil,
+                             tint: tint)
+            }
+            // Never template: the dot is green even when all is well, and a
+            // template image would flatten it to black/white.
+            img.isTemplate = false
+            return img
+        }
         let draw = {
             drawMetric(metric: metric,
                        effectiveStyle: effectiveStyle,
@@ -233,6 +245,50 @@ enum MenuBarRenderer {
                 (sparkText as NSString).draw(at: NSPoint(x: textX, y: textY), withAttributes: attrs)
                 return true
             }
+        }
+    }
+
+    /// Memory pressure: a dot coloured like Activity Monitor's graph (green,
+    /// yellow, red), optionally followed by the state word. `label` nil draws
+    /// the dot alone.
+    ///
+    /// The image always ships non-template (see `image`), so a `.template`
+    /// tint is drawn as `.dynamic` instead: black text in a non-template image
+    /// would vanish on a dark bar. The caller passes the bar's appearance so
+    /// `labelColor` resolves against it. The word takes the orange/red alert
+    /// colour when pressure is up, not yellow, which is unreadable on a light
+    /// bar; the dot carries the yellow.
+    private static func drawPressure(_ pressure: MemoryPressure,
+                                     label: String?,
+                                     tint: Tint) -> NSImage {
+        let h: CGFloat = 16
+        let dot: CGFloat = 8
+        let gap: CGFloat = 4
+        let textTint: Tint = tint == .template ? .dynamic : tint
+        let attrs = textAttrs(for: pressure.severity, tint: textTint)
+
+        // Slot width is fixed to the widest of the three words, so the item
+        // does not shift as the state changes. Measured here rather than
+        // up front: the words are localized and the language can change at
+        // run time, and this only runs when something on the bar changed.
+        var labelW: CGFloat = 0
+        if label != nil {
+            labelW = MemoryPressure.allCases
+                .map { ceil(($0.displayName as NSString).size(withAttributes: attrs).width) }
+                .max() ?? 0
+        }
+        let totalW = label == nil ? dot : dot + gap + labelW
+        let dotColor = pressure.nsColor
+        return NSImage(size: NSSize(width: totalW, height: h), flipped: false) { _ in
+            guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
+            ctx.setFillColor(dotColor.cgColor)
+            ctx.fillEllipse(in: CGRect(x: 0, y: (h - dot) / 2, width: dot, height: dot))
+            if let label {
+                let sz = (label as NSString).size(withAttributes: attrs)
+                (label as NSString).draw(at: NSPoint(x: dot + gap, y: (h - sz.height) / 2),
+                                         withAttributes: attrs)
+            }
+            return true
         }
     }
 

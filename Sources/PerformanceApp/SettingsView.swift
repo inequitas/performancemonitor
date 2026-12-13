@@ -440,8 +440,16 @@ private struct MenuBarMetricRow: View {
                     }
                 }
 
-                // Style picker — hidden for disk+space (always text)
-                if !(metric == .disk && settings.diskDisplayMode == .space) {
+                // Style picker — hidden for disk+space (always text). Memory
+                // pressure has no graph to draw: its "Graph" slot is the
+                // compact dot on its own, "Text" adds the state word.
+                if metric == .memoryPressure {
+                    Picker("", selection: style) {
+                        Text(String(localized: "Dot")).tag(MenuBarStyle.sparkline)
+                        Text(String(localized: "Dot + label")).tag(MenuBarStyle.text)
+                    }
+                    .labelsHidden().pickerStyle(.segmented).frame(width: 140)
+                } else if !(metric == .disk && settings.diskDisplayMode == .space) {
                     Picker("", selection: style) {
                         Text(String(localized: "Text")).tag(MenuBarStyle.text)
                         Text(String(localized: "Graph")).tag(MenuBarStyle.sparkline)

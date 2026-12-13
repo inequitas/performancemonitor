@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+**Added**
+- **Memory pressure in the menu bar.** An optional menu bar item showing what macOS reports about memory pressure, as a green, yellow or red dot, the same signal Activity Monitor colours its pressure graph by. Used memory alone misleads on a Mac, where full RAM is normal; pressure says whether the machine is actually short. Off by default, and it costs nothing extra: the level was already being read every second. Choose the dot alone or the dot with the state as a word; hovering spells it out, and VoiceOver reads it. The Memory view now shows it too. Suggested by [@chichichi959595](https://github.com/chichichi959595) in [#16](https://github.com/inequitas/performancemonitor/issues/16).
+
 ## v1.4.0: Memory, measured properly *(2026-12-06)*
 
 **Fixed**

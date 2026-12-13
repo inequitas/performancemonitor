@@ -356,6 +356,7 @@ private struct MenuBarPreview: View {
             history: engine.sparklineHistory(for: metric),
             severity: severity,
             isDiskSpace: isDiskSpace,
+            pressure: engine.memoryPressure,
             // The mock menu bar here is always dark, so the preview draws
             // literal white instead of relying on template retinting.
             tint: .white

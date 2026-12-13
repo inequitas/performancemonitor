@@ -506,3 +506,11 @@
 "Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure." = "Usada: Apps + cableada + comprimida. Se excluye la caché de archivos recuperable.\n\nApps: Memoria anónima menos páginas purgables.\n\nCableada: Memoria bloqueada en RAM por el kernel y los controladores.\n\nComprimida: RAM física que almacena páginas comprimidas.\n\nIntercambio: Memoria almacenada en disco. Su uso por sí solo no indica presión de memoria actual.";
 "Enable all alerts" = "Activar todas las alertas";
 "Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved." = "Desactiva para silenciar los avisos de la vista general, los colores de umbral y las notificaciones. Se conservan las opciones individuales.";
+
+/* Memory pressure menu bar metric */
+"Memory Pressure" = "Presión de memoria";
+"Memory pressure: %@" = "Presión de memoria: %@";
+"Normal" = "Normal";
+"Warning" = "Advertencia";
+"Dot" = "Punto";
+"Dot + label" = "Punto + texto";

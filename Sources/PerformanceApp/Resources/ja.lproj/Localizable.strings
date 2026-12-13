@@ -506,3 +506,11 @@
 "Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure." = "使用済み：アプリ＋固定＋圧縮。解放可能なファイルキャッシュは含みません。\n\nアプリ：匿名メモリから解放可能なページを除いた量。\n\n固定：カーネルやドライバがRAM内に固定したメモリ。\n\n圧縮：圧縮ページの保存に使う物理RAM。\n\nスワップ：ディスクに保存されたメモリ。スワップの使用だけでは、現在メモリが不足しているとは限りません。";
 "Enable all alerts" = "すべての警告を有効にする";
 "Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved." = "オフにすると概要の警告、しきい値の色、通知を停止します。個別の設定は保持されます。";
+
+/* Memory pressure menu bar metric */
+"Memory Pressure" = "メモリプレッシャー";
+"Memory pressure: %@" = "メモリプレッシャー: %@";
+"Normal" = "正常";
+"Warning" = "警告";
+"Dot" = "ドット";
+"Dot + label" = "ドット＋ラベル";
