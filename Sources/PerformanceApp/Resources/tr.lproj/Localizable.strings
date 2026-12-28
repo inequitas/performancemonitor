@@ -1,0 +1,515 @@
+/*
+  Localizable.strings (tr)
+  Performance Monitor
+
+  Key convention: the English source string itself is the lookup key
+  (i.e. no artificial dotted identifiers). Format strings keep their
+  printf-style specifiers (%.0f, %@, etc.) verbatim in the key.
+*/
+
+/* MARK: - Theme (ProcessInfo.ThermalState label) */
+"Nominal" = "Normal";
+"Fair" = "Orta";
+"Serious" = "Ciddi";
+"Critical" = "Kritik";
+"Unknown" = "Bilinmiyor";
+
+/* MARK: - AlertService */
+"High CPU usage" = "Yüksek CPU kullanımı";
+"CPU is at %.0f%%" = "CPU kullanımı %.0f%%";
+"High memory usage" = "Yüksek bellek kullanımı";
+"%.1f / %.0f GB used (%.0f%%)" = "%.1f / %.0f GB kullanılıyor (%.0f%%)";
+"Low disk space" = "Disk alanı azalıyor";
+"Only %.1f GB free" = "Yalnızca %.1f GB boş alan kaldı";
+"High GPU usage" = "Yüksek GPU kullanımı";
+"GPU is at %.0f%%" = "GPU kullanımı %.0f%%";
+"System running hot" = "Sistem çok ısınıyor";
+"Thermal pressure: %@" = "Isıl yük: %@";
+
+/* MARK: - MenuBarModels (enum display names; rawValue stays fixed for storage) */
+"CPU" = "CPU";
+"Memory" = "Bellek";
+"Network" = "Ağ";
+"Disk" = "Disk";
+"GPU" = "GPU";
+"Power" = "Güç";
+"Floating panel" = "Yüzen panel";
+"A small always-on-top readout, visible over full-screen apps" = "Tam ekran uygulamaların üzerinde de görünen küçük bir bilgi paneli";
+"Hide the floating panel" = "Yüzen paneli gizle";
+"PWR n/a" = "Güç verisi yok";
+"Sparkline" = "Mini grafik";
+"Text only" = "Yalnızca metin";
+"System" = "Sistem";
+"Light" = "Açık";
+"Dark" = "Koyu";
+
+/* MARK: - MetricsEngine (Panel / PingServer display names) */
+"Thermal" = "Sıcaklık";
+"GPU & Displays" = "GPU ve ekranlar";
+"Battery" = "Pil";
+"Bluetooth" = "Bluetooth";
+"Apple (default)" = "Apple (varsayılan)";
+"Cloudflare (1.1.1.1)" = "Cloudflare (1.1.1.1)";
+"Google (8.8.8.8)" = "Google (8.8.8.8)";
+"Quad9 (9.9.9.9)" = "Quad9 (9.9.9.9)";
+
+/* MARK: - SettingsView: tab labels */
+"General" = "Genel";
+"Menu Bar" = "Menü çubuğu";
+"Metrics" = "Ölçümler";
+"Alerts" = "Uyarılar";
+"Panels" = "Paneller";
+"History" = "Geçmiş";
+"Updates" = "Güncellemeler";
+
+/* MARK: - SettingsView: General tab */
+"Refresh interval" = "Yenileme aralığı";
+"Appearance" = "Görünüm";
+"Language" = "Dil";
+"Takes effect after relaunch" = "Yeniden başlatınca uygulanır";
+"Relaunch Now" = "Şimdi yeniden başlat";
+"Show in Dock" = "Dock’ta göster";
+"Launch at login" = "Girişte başlat";
+"Open / close popover" = "Açılır paneli aç veya kapat";
+"Crash Reports" = "Çökme raporları";
+"Open Crash Reports Folder" = "Çökme raporları klasörünü aç";
+"Processes" = "İşlemler";
+"Top processes shown" = "Gösterilecek işlem sayısı";
+"Support this project ♥" = "Bu projeyi destekle ♥";
+"Performance Monitor is free and always will be." = "Performance Monitor ücretsizdir ve hep böyle kalacak.";
+
+/* MARK: - SettingsView: Menu Bar tab */
+"Menu Bar Icons" = "Menü çubuğu simgeleri";
+"Drag the handle to reorder. The topmost enabled icon appears rightmost in the menu bar." = "Sıralamayı değiştirmek için tutamacı sürükleyin. Etkin simgelerden en üstteki, menü çubuğunun en sağında görünür.";
+"Colour when above alert threshold" = "Uyarı eşiği aşılınca rengi değiştir";
+"Combine into one menu bar item" = "Tek bir menü çubuğu öğesinde birleştir";
+"Show every enabled metric in a single menu bar icon instead of one icon per metric." = "Etkin ölçümlerin tümünü menü çubuğunda tek bir simgede gösterin.";
+"IO" = "G/Ç";
+"Space" = "Alan";
+"Text" = "Metin";
+"Graph" = "Grafik";
+
+/* MARK: - SettingsView: Updates tab */
+"Update notifications are disabled. Enable them in System Settings → Notifications → Performance Monitor." = "Güncelleme bildirimleri kapalı. Sistem Ayarları → Bildirimler → Performance Monitor bölümünden açın.";
+"Open Settings" = "Ayarları aç";
+"Current version" = "Geçerli sürüm";
+"Beta channel" = "Beta kanalı";
+"Also receive beta updates" = "Beta güncellemelerini de al";
+"Beta updates arrive sooner but are tested less." = "Beta güncellemeleri daha erken yayımlanır ve daha az test edilir.";
+"Beta versions may contain bugs or unfinished features." = "Beta sürümlerinde hatalar veya tamamlanmamış özellikler olabilir.";
+"Report a problem" = "Sorun bildir";
+"You're currently on a beta version (%@). You can switch back to the latest stable release now." = "Şu anda beta sürümünü (%@) kullanıyorsunuz. En güncel kararlı sürüme hemen dönebilirsiniz.";
+"Switch to Stable Now" = "Kararlı sürüme geç";
+"Your settings will be kept." = "Ayarlarınız korunacak.";
+"Checking for updates…" = "Güncellemeler denetleniyor…";
+"You're up to date" = "En güncel sürümü kullanıyorsunuz";
+"Checked %@" = "Son denetim: %@";
+"v%@ is available" = "v%@ hazır";
+"The app will quit and relaunch after installing." = "Kurulumdan sonra uygulama kapanıp yeniden açılacak.";
+"Update Now" = "Şimdi güncelle";
+"Downloading…" = "İndiriliyor…";
+"Installing — app will restart shortly…" = "Kuruluyor… Uygulama birazdan yeniden başlatılacak.";
+"Try Again" = "Tekrar dene";
+"Check Now" = "Şimdi denetle";
+"Remind me later after" = "Şu süre sonunda hatırlat";
+"1 day" = "1 gün";
+"3 days" = "3 gün";
+"7 days" = "7 gün";
+"14 days" = "14 gün";
+
+/* MARK: - SettingsView: Metrics tab */
+"Show removable volumes" = "Çıkarılabilir birimleri göster";
+"Fetches from api.ipify.org over HTTPS every 5 min." = "Her 5 dakikada bir HTTPS üzerinden api.ipify.org adresinden alınır.";
+"Show public IP" = "Genel IP adresini göster";
+"Ping server" = "Ping sunucusu";
+
+/* MARK: - SettingsView: Alerts tab */
+"Enable notifications" = "Bildirimleri etkinleştir";
+"CPU above" = "CPU kullanım eşiği";
+"Memory above" = "Bellek kullanım eşiği";
+"Disk free below" = "En düşük boş disk alanı";
+"GPU above" = "GPU kullanım eşiği";
+"Thermal pressure" = "Isıl yük";
+"Alert after exceeded for" = "Eşik aşımı süresi";
+"Off" = "Kapalı";
+"1 min" = "1 dk.";
+"2 min" = "2 dk.";
+"Applies to CPU, GPU and memory. Disk space and thermal alerts always fire immediately." = "CPU, GPU ve bellek için geçerlidir. Disk alanı ve sıcaklık uyarıları hemen gönderilir.";
+"Thermal alerts fire on Serious or Critical. All alerts are rate-limited to once per 5 min." = "Isıl yük ciddi veya kritik düzeye ulaşınca uyarı gönderilir. Her uyarı en fazla 5 dakikada bir gönderilir.";
+
+/* MARK: - SettingsView: Panels tab */
+"Drag cards to reorder. Tap the eye to show or hide." = "Kartları sıralamak için sürükleyin. Göstermek veya gizlemek için göz simgesine tıklayın.";
+
+/* MARK: - SettingsView: History tab */
+"Save history to disk" = "Geçmişi diske kaydet";
+"Send a weekly summary on Monday morning" = "Pazartesi sabahı haftalık özet gönder";
+"Your week on this Mac" = "Bu Mac’te geçen haftanız";
+"CPU averaged %.0f%%, peaking at %.0f%%." = "CPU kullanımı ortalama %.0f%%, en yüksek %.0f%% oldu.";
+"Memory averaged %.0f%%, peaking at %.0f%%." = "Bellek kullanımı ortalama %.0f%%, en yüksek %.0f%% oldu.";
+"Write readings to a JSON file" = "Ölçümleri JSON dosyasına yaz";
+"For status bar tools such as SwiftBar, xbar and SketchyBar. Updated every 5 seconds while the app runs, and deleted when you turn this off." = "SwiftBar, xbar ve SketchyBar gibi durum çubuğu araçları için. Dosya, uygulama çalışırken 5 saniyede bir güncellenir. Bu seçeneği kapattığınızda silinir.";
+"Open History Window" = "Geçmiş penceresini aç";
+"Export" = "Dışa aktar";
+"Export CSV…" = "CSV olarak dışa aktar…";
+
+/* MARK: - OnboardingView */
+"Welcome to Performance Monitor" = "Performance Monitor’a hoş geldiniz";
+"This app lives in your menu bar, not the Dock. Look for its icon — CPU, memory, and more — next to the clock at the top of your screen." = "Uygulamayı Dock yerine menü çubuğunda bulabilirsiniz. Ekranın üst kısmında, saatin yanındaki CPU ve bellek göstergelerine bakın.";
+"Click the menu bar icon for a quick overview of CPU, memory, network, disk, and more" = "CPU, bellek, ağ ve disk gibi bilgileri hızlıca görmek için menü çubuğu simgesine tıklayın.";
+"Open any card for a detailed window with history charts and process breakdowns" = "Geçmiş grafikleri ve işlem ayrıntılarını görmek için bir kartı açın.";
+"Choose which metrics show in the menu bar, and whether as text or a live graph" = "Menü çubuğunda hangi ölçümlerin metin veya canlı grafik olarak gösterileceğini seçin.";
+"Get notified when CPU, memory, disk space, or temperature cross a threshold you set" = "CPU, bellek, disk alanı veya sıcaklık belirlediğiniz eşiği aşınca bildirim alın.";
+"About permissions" = "İzinler hakkında";
+"Performance Monitor will ask for Bluetooth access to show your paired devices and their battery levels, and for notification access to deliver the alerts above. Both are optional — the rest of the app works fully without them." = "Performance Monitor, eşlenmiş aygıtları ve pil düzeylerini göstermek için Bluetooth izni, uyarıları iletmek için bildirim izni ister. İki izin de isteğe bağlıdır. Diğer özellikleri bu izinler olmadan kullanabilirsiniz.";
+"Get Started" = "Başla";
+
+/* MARK: - OverviewView */
+"System Overview" = "Sisteme genel bakış";
+"Settings" = "Ayarlar";
+"Quit" = "Çık";
+"%@ history" = "%@ geçmişi";
+"Area" = "Alan";
+"Gauge" = "Gösterge";
+"Bat" = "Pil";
+"normal" = "normal";
+"warm" = "ılık";
+"hot" = "sıcak";
+"critical" = "kritik";
+"%ld°C, %@" = "%ld °C, %@";
+"free of %ld GB" = "boş / %ld GB toplam";
+"%ld percent, charging" = "yüzde %ld, şarj oluyor";
+"%ld percent, low battery" = "yüzde %ld, pil zayıf";
+"%ld percent" = "yüzde %ld";
+"%.0fW charging" = "%.0f W ile şarj oluyor";
+"%ldh %ldm to full" = "Tam doluma %ld sa. %ld dk.";
+"%ldm to full" = "Tam doluma %ld dk.";
+"%ldh %ldm remaining" = "%ld sa. %ld dk. kaldı";
+"%ldm remaining" = "%ld dk. kaldı";
+"Charging" = "Şarj oluyor";
+"On Battery" = "Pil gücünde";
+"Chart" = "Grafik";
+"Info" = "Bilgi";
+"No display info" = "Ekran bilgisi yok";
+"main" = "ana";
+"VPN active, FortiClient" = "VPN etkin, FortiClient";
+"VPN active" = "VPN etkin";
+"VPN inactive" = "VPN kapalı";
+"Connected" = "Bağlı";
+"%@, primary connection" = "%@, birincil bağlantı";
+"Disconnected" = "Bağlantı kesildi";
+"Local IP" = "Yerel IP";
+"Public IP" = "Genel IP";
+"Looking up…" = "Sorgulanıyor…";
+"%ld connected" = "%ld aygıt bağlı";
+"No devices connected" = "Bağlı aygıt yok";
+"%ld percent, low" = "yüzde %ld, düşük";
+
+/* MARK: - DetailShared */
+"Case" = "Kutu";
+"Resume live updates" = "Canlı güncellemelere devam et";
+"Pause list" = "Listeyi duraklat";
+/* Process groups: an app and its helpers shown as one row. */
+"%ld processes" = "%ld işlem";
+"Show the individual processes" = "İşlemleri ayrı ayrı göster";
+"Hide the individual processes" = "İşlemleri gizle";
+"Quit %@ and its helpers" = "%@ ve yardımcı işlemlerinden çık";
+"This sends a quit signal to all %ld processes in this group. Unsaved work may be lost." = "Bu gruptaki %ld işleme çıkış sinyali gönderilecek. Kaydedilmemiş çalışmalar kaybolabilir.";
+"No data captured." = "Veri kaydedilmedi.";
+"Quit %@" = "%@ uygulamasından çık";
+"Quit %@?" = "%@ uygulamasından çıkılsın mı?";
+"process" = "işlem";
+"Cancel" = "İptal";
+"This sends a quit signal to the process (PID %ld). Unsaved work may be lost." = "İşleme (PID %ld) çıkış sinyali gönderilecek. Kaydedilmemiş çalışmalar kaybolabilir.";
+"Wi-Fi signal" = "Wi-Fi sinyali";
+"%@, %ld dBm" = "%@, %ld dBm";
+
+/* MARK: - MemoryDetailView */
+"%@ GB / %@ GB" = "%@ GB / %@ GB";
+"Memory usage history" = "Bellek kullanımı geçmişi";
+"App %.1fGB" = "Uygulama %.1f GB";
+"Wired %.1fGB" = "Sabit %.1f GB";
+"Cmp %.1fGB" = "Sıkıştırılmış %.1f GB";
+"Swap used: %@ GB" = "Kullanılan takas alanı: %@ GB";
+"Top Memory" = "En çok bellek kullananlar";
+
+/* MARK: - Theme (sensorTempSeverityWord — extra cases; "normal"/"critical" shared with OverviewView) */
+"warning" = "uyarı";
+"elevated" = "yüksek";
+
+/* MARK: - BatteryDetailView */
+"Source" = "Kaynak";
+"State" = "Durum";
+"Discharging" = "Pil boşalıyor";
+"Time to full" = "Tam doluma kalan süre";
+"Time remaining" = "Kalan süre";
+"%ldh %ldm" = "%ld sa. %ld dk.";
+"Health" = "Sağlık";
+"Capacity %: NominalChargeCapacity ÷ DesignCapacity × 100. This shows how much of the original battery capacity remains.\n\nCycle count: Each full charge/discharge cycle counts as one. Apple considers batteries at peak performance for 1000 cycles (MacBook Pro/Air M-series). After that, capacity may be below 80%.\n\nCondition 'Normal' means the battery is performing within expected parameters. 'Service Recommended' means capacity has dropped significantly and Apple recommends a replacement." = "Kapasite yüzdesi: NominalChargeCapacity ÷ DesignCapacity × 100. Pilin ilk kapasitesinin ne kadarını koruduğunu gösterir.\n\nDöngü sayısı: Her tam şarj ve deşarj bir döngü sayılır. Apple, M serisi MacBook Pro ve Air pillerinin 1000 döngü boyunca en yüksek performansı gösterdiğini belirtir. Sonrasında kapasite %80’in altına düşebilir.\n\nNormal durum, pilin beklendiği gibi çalıştığını gösterir. Servis öneriliyor ifadesi, kapasitenin önemli ölçüde azaldığını ve Apple’ın pil değişimi önerdiğini belirtir.";
+"Capacity vs. design" = "Tasarım kapasitesine oran";
+"Condition" = "Durum";
+"Cycle count" = "Döngü sayısı";
+"Electrical" = "Elektrik";
+"Temperature: Read from AppleSmartBattery IORegistry — no special privileges needed. This is the battery cell temperature, not the CPU temperature.\n\nVoltage: Current battery terminal voltage in volts.\n\nCurrent: Positive = charging (current flowing in). Negative = discharging (current flowing out). Values are in milliamps (mA).\n\nAll values come from the AppleSmartBattery driver which is always accessible without entitlements." = "Sıcaklık: AppleSmartBattery IORegistry kaydından okunur. Özel izin gerekmez. Ölçüm pil hücresine aittir.\n\nGerilim: Pil uçlarındaki anlık gerilim (volt).\n\nAkım: Pozitif değer şarjı, negatif değer deşarjı gösterir. Birim miliamperdir (mA).\n\nTüm değerler özel yetki gerektirmeyen AppleSmartBattery sürücüsünden alınır.";
+"Input power" = "Giriş gücü";
+"Draw" = "Güç tüketimi";
+"Temperature" = "Sıcaklık";
+"%@ degrees, %@" = "%@ derece, %@";
+"Voltage" = "Gerilim";
+"Current" = "Akım";
+"%ld mA" = "%ld mA";
+
+/* MARK: - CPUDetailView */
+"CPU usage history" = "CPU kullanımı geçmişi";
+"User %.0f%%" = "Kullanıcı %.0f%%";
+"Sys %.0f%%" = "Sistem %.0f%%";
+"Idle %.0f%%" = "Boşta %.0f%%";
+"Load avg: %.2f  %.2f  %.2f  (1 / 5 / 15 min)" = "Ortalama yük: %.2f  %.2f  %.2f  (1 / 5 / 15 dk.)";
+"Per-core" = "Çekirdek başına";
+"P = Performance cores (faster, higher power). E = Efficiency cores (slower, lower power). macOS assigns which core handles each workload automatically. On Intel Macs all cores are equivalent and show as Core N." = "P, daha hızlı çalışan ve daha çok güç tüketen performans çekirdeklerini gösterir. E, daha yavaş çalışan ve daha az güç tüketen verimlilik çekirdeklerini gösterir. macOS her işi hangi çekirdeğin yürüteceğini otomatik olarak belirler. Intel Mac’lerde tüm çekirdekler eşdeğerdir ve Çekirdek N olarak gösterilir.";
+"Core %ld" = "Çekirdek %ld";
+"Thermal Pressure" = "Isıl yük";
+"This is the macOS thermal throttling signal — not an exact temperature reading.\n\n• Nominal: No throttling. System running normally.\n• Fair: Slight throttling may be occurring.\n• Serious: Active throttling. Performance is being reduced to cool the system.\n• Critical: Severe throttling. Immediate action recommended (close apps, remove from enclosed spaces).\n\nExact die temperatures (CPU/GPU) are not readable on Apple Silicon without a privileged kernel extension. macOS blocks SMC access for user-space apps." = "Bu gösterge, macOS’un ısı nedeniyle performansı ne ölçüde sınırladığını gösterir.\n\n• Normal – Sistem normal çalışıyor.\n• Orta – Hafif bir sınırlama olabilir.\n• Ciddi – Sistem soğumak için performansı düşürüyor.\n• Kritik – Performans ciddi şekilde kısıtlanıyor. Hemen harekete geçin. Uygulamaları kapatın ve Mac’i havadar bir yere alın.\n\nApple Silicon’da CPU ve GPU’nun kesin sıcaklıklarını okumak için özel yetkili bir çekirdek uzantısı gerekir. macOS, kullanıcı uygulamalarının SMC erişimini engeller.";
+"Top CPU" = "En çok CPU kullananlar";
+
+/* MARK: - DiskDetailView */
+"Read" = "Okuma";
+"Write" = "Yazma";
+"Disk read speed history" = "Disk okuma hızı geçmişi";
+"Disk write speed history" = "Disk yazma hızı geçmişi";
+"Storage" = "Depolama";
+"SMART OK" = "SMART normal";
+"Removable" = "Çıkarılabilir";
+"%.1f GB used" = "%.1f GB kullanılıyor";
+"%.1f GB free" = "%.1f GB boş";
+"%ld%% wear" = "%ld%% aşınma";
+"%.1f TB written" = "%.1f TB yazıldı";
+"%ld h on" = "%ld sa. çalıştı";
+
+/* MARK: - GPUDetailView */
+"GPU utilization percentage is not available through any public macOS API on Apple Silicon. Apple's IOKit SMC interface blocks access to GPU load counters for user-space processes.\n\nThird-party tools that show GPU % use private, entitled APIs or kernel extensions that require special signing. The Metal information shown here (working set size, power mode) is the maximum available through the public API." = "Apple Silicon’da herkese açık macOS API’leri GPU kullanım yüzdesini sunmaz. Apple’ın IOKit SMC arayüzü, kullanıcı işlemlerinin GPU yük sayaçlarına erişimini engeller.\n\nGPU kullanım yüzdesini gösteren üçüncü taraf araçlar, özel yetkili API’ler veya özel imza gerektiren çekirdek uzantıları kullanır. Herkese açık API üzerinden alınabilen Metal bilgileri burada gösterilen çalışma kümesi boyutu ve güç moduyla sınırlıdır.";
+"Location" = "Konum";
+"Max working set" = "En büyük çalışma kümesi";
+"Power mode" = "Güç modu";
+"Low power" = "Düşük güç";
+"High performance" = "Yüksek performans";
+"Displays" = "Ekranlar";
+"Arrange…" = "Düzenle…";
+"No display info available" = "Ekran bilgisi yok";
+"Main" = "Ana";
+
+/* MARK: - NetworkDetailView */
+"Throughput" = "Aktarım hızı";
+"Download speed history" = "İndirme hızı geçmişi";
+"Upload speed history" = "Yükleme hızı geçmişi";
+"Connected — %@" = "Bağlı — %@";
+"No connection" = "Bağlantı yok";
+"VPN" = "VPN";
+"Local IPs are read from the system network interfaces.\n\nVPN is detected by the presence of utun, ppp, or ipsec interfaces.\n\nPublic IP is fetched from api.ipify.org over HTTPS. Only your outbound request is sent — no other data. Refreshed every 5 minutes.\n\nConnectivity check is an HTTPS HEAD request to Apple's captive portal endpoint (captive.apple.com). This respects your system proxy settings. True ICMP ping requires root on macOS, so this is used instead." = "Yerel IP adresleri sistemin ağ arayüzlerinden okunur.\n\nVPN bağlantısı utun, ppp veya ipsec arayüzlerinin varlığına göre belirlenir.\n\nGenel IP adresi, HTTPS üzerinden api.ipify.org adresinden alınır. Yalnızca giden istek gönderilir. Bilgi 5 dakikada bir yenilenir.\n\nBağlantı denetimi, Apple’ın ağ giriş sayfası uç noktasına (captive.apple.com) bir HTTPS HEAD isteği gönderir. Sistem proxy ayarları kullanılır. macOS’ta ICMP ping işlemi root yetkisi gerektirdiğinden bu yöntem kullanılır.";
+"Wi-Fi" = "Wi-Fi";
+"Personal Hotspot" = "Kişisel Erişim Noktası";
+"Signal strength is measured in dBm (decibel-milliwatts) — a negative number where closer to zero is stronger.\n\n• Excellent (−50 dBm or better): Ideal. Full speed, no drops.\n• Good (−50 to −65 dBm): Reliable for video calls and large transfers.\n• Fair (−65 to −75 dBm): Usable but may slow down. Consider moving closer to your router.\n• Weak (below −75 dBm): Prone to disconnects and slow speeds.\n\nRead from CoreWLAN — same source as the macOS menu bar WiFi indicator." = "Sinyal gücü dBm (desibel miliwatt) cinsinden ölçülür. Negatif değer sıfıra yaklaştıkça sinyal güçlenir.\n\n• Mükemmel (−50 dBm veya üstü) – Tam hız, kesintisiz bağlantı.\n• İyi (−50 ile −65 dBm arası) – Görüntülü aramalar ve büyük dosya aktarımları için güvenilir.\n• Orta (−65 ile −75 dBm arası) – Bağlantı yavaşlayabilir. Yönlendiriciye yaklaşmayı deneyin.\n• Zayıf (−75 dBm altı) – Bağlantı kopabilir ve hız düşebilir.\n\nDeğer, macOS menü çubuğundaki Wi-Fi göstergesi gibi CoreWLAN’dan okunur.";
+"Connectivity Check" = "Bağlantı denetimi";
+"%ld milliseconds, %@" = "%ld milisaniye, %@";
+"good" = "iyi";
+"fair" = "orta";
+"poor" = "zayıf";
+"Timeout" = "Zaman aşımı";
+"Ping latency history" = "Ping gecikmesi geçmişi";
+"Top Network Usage" = "En çok ağ kullananlar";
+/* Listening ports and open connections. */
+"Listening Ports" = "Dinlenen bağlantı noktaları";
+"Nothing is listening." = "Dinlenen bağlantı noktası yok.";
+"Open Connections" = "Açık bağlantılar";
+"No open connections." = "Açık bağlantı yok.";
+"%ld connections" = "%ld bağlantı";
+"Ports this Mac is accepting connections on. This reports only; it does not block anything, which is a firewall's job.\n\nWithout an administrator password macOS does not reveal the open files of processes owned by other users, so system services run by root are missing. This is the same limit `lsof` has without `sudo`, and it shows the same ports." = "Bu Mac’in bağlantı kabul ettiği bağlantı noktaları listelenir. Engelleme işlemlerini güvenlik duvarı yapar.\n\nmacOS, yönetici parolası olmadan diğer kullanıcıların işlemlerine ait açık dosyaları göstermez. Bu nedenle root yetkisiyle çalışan sistem servisleri listede yer almaz. Aynı kısıtlama, `sudo` olmadan çalıştırılan `lsof` için de geçerlidir ve iki liste aynıdır.";
+"Measuring…" = "Ölçülüyor…";
+"primary connection" = "birincil bağlantı";
+"Subnet" = "Alt ağ";
+"Gateway" = "Ağ geçidi";
+
+/* MARK: - BluetoothDetailView */
+"Paired devices are read from the IOBluetooth framework — all devices you have ever paired, whether connected or not.\n\nBattery percentage is read from the IOHIDDevice registry for devices that expose it (Apple peripherals: AirPods, Magic Mouse, Magic Keyboard, etc.). Third-party peripherals may not expose battery data." = "Bağlantı durumundan bağımsız olarak daha önce eşlediğiniz tüm aygıtlar IOBluetooth çatısından okunur.\n\nPil düzeyini paylaşan aygıtların (AirPods, Magic Mouse ve Magic Keyboard gibi Apple çevre birimleri) pil yüzdesi IOHIDDevice kaydından alınır. Üçüncü taraf aygıtlar pil bilgilerini paylaşmayabilir.";
+"Bluetooth Access Required" = "Bluetooth erişimi gerekli";
+"Access was denied. Go to System Settings → Privacy & Security → Bluetooth to enable it." = "Erişim reddedildi. Erişimi açmak için Sistem Ayarları → Gizlilik ve Güvenlik → Bluetooth bölümüne gidin.";
+"Allow Performance Monitor to read your paired Bluetooth devices." = "Performance Monitor’un eşlenmiş Bluetooth aygıtlarınızı okumasına izin verin.";
+"Open Privacy Settings" = "Gizlilik ayarlarını aç";
+"Grant Bluetooth Access" = "Bluetooth erişimi ver";
+"No paired devices found." = "Eşlenmiş aygıt bulunamadı.";
+"Not connected" = "Bağlı değil";
+"connected" = "bağlı";
+"not connected" = "bağlı değil";
+
+/* Added during localization completion pass */
+"Airflow" = "Hava akışı";
+"App bundle not found inside downloaded archive." = "İndirilen arşivde uygulama paketi bulunamadı.";
+"Could not read release info from GitHub." = "GitHub’dan sürüm bilgileri alınamadı.";
+"Download failed — server returned an error." = "İndirme başarısız oldu. Sunucu hata döndürdü.";
+"Failed to unzip the downloaded archive." = "İndirilen arşiv açılamadı.";
+"Fan speed is read from the SMC via IOKit.\n\nActual: current measured RPM.\nMin/Max: hardware-defined speed range for this fan.\nAirflow: intake air temperature sensor near each fan." = "Fan hızı IOKit aracılığıyla SMC’den okunur.\n\nAnlık hız – Ölçülen devir/dakika değeri.\nMin./Maks. – Donanımın bu fan için belirlediği hız aralığı.\nHava akışı – Her fanın yakınındaki hava giriş sıcaklığı sensörü.";
+"Fans" = "Fanlar";
+"GPU usage history" = "GPU kullanımı geçmişi";
+"Install failed: %@" = "Kurulum başarısız: %@";
+"Loading…" = "Yükleniyor…";
+"Network error: %@" = "Ağ hatası: %@";
+"No temperature sensors found for this Mac model." = "Bu Mac modelinde sıcaklık sensörü bulunamadı.";
+"Performance Monitor Update" = "Performance Monitor güncellemesi";
+"Range" = "Aralık";
+"Read from the System Management Controller (SMC) via IOKit.\n\nCPU and GPU values shown are averages across all cluster sensors. Tap a row to expand individual readings.\n\nBattery temperature is read from the AppleSmartBattery IORegistry entry." = "Değerler, IOKit aracılığıyla Sistem Yönetim Denetleyicisinden (SMC) okunur.\n\nCPU ve GPU değerleri, tüm küme sensörlerinin ortalamasıdır. Tek tek ölçümleri görmek için bir satıra tıklayın.\n\nPil sıcaklığı AppleSmartBattery IORegistry kaydından okunur.";
+"Remind Me Later" = "Daha sonra hatırlat";
+"Skip This Version" = "Bu sürümü atla";
+"Speed" = "Hız";
+"Temperatures" = "Sıcaklıklar";
+"Thermal & Fans" = "Sıcaklık ve fanlar";
+"Trackpad" = "İzleme dörtgeni";
+"True Tone" = "True Tone";
+"Update aborted — could not download the signature file." = "Güncelleme durduruldu. İmza dosyası indirilemedi.";
+"Update aborted — could not locate the signature file." = "Güncelleme durduruldu. İmza dosyası bulunamadı.";
+"Update aborted — internal verification key is invalid." = "Güncelleme durduruldu. Doğrulama anahtarı geçersiz.";
+"Update aborted — signature is missing or unreadable. This release cannot be verified." = "Güncelleme durduruldu. İmza eksik veya okunamıyor. Bu sürüm doğrulanamadı.";
+"Update aborted — the download failed signature verification and may have been tampered with." = "Güncelleme durduruldu. İmza doğrulaması başarısız oldu. İndirilen dosya değiştirilmiş olabilir.";
+"Update refused — download is not served from a trusted GitHub host." = "Güncelleme reddedildi. İndirme kaynağı güvenilir bir GitHub sunucusu değil.";
+"Version %@ is available — you're on %@." = "%@ sürümü hazır. Şu anda %@ sürümünü kullanıyorsunuz.";
+"above alert threshold" = "uyarı eşiğinin üzerinde";
+"below alert threshold" = "uyarı eşiğinin altında";
+"well above alert threshold" = "uyarı eşiğinin çok üzerinde";
+"well below alert threshold" = "uyarı eşiğinin çok altında";
+"macOS reports four thermal pressure levels:\n\n• Nominal — system operating normally.\n• Fair — some power reduction to prevent overheating.\n• Serious — significant throttling in effect.\n• Critical — aggressive throttling; performance severely impacted.\n\nThis is read from ProcessInfo.thermalState — the same value macOS uses internally to throttle workloads." = "macOS dört ısıl yük düzeyi bildirir.\n\n• Normal – Sistem normal çalışıyor.\n• Orta – Aşırı ısınmayı önlemek için güç biraz azaltılıyor.\n• Ciddi – Performans belirgin ölçüde kısıtlanıyor.\n• Kritik – Performans ciddi ölçüde düşürülüyor.\n\nBu değer, macOS’un iş yüklerini sınırlamak için kullandığı ProcessInfo.thermalState özelliğinden okunur.";
+
+/* MARK: - ThermalDetailView power (roadmap 1.2a) */
+"System Power" = "Sistem gücü";
+"System Power is the whole-machine draw read from the System Management Controller (SMC).\n\nThe per-component values (CPU, GPU, Neural Engine, Memory) come from Apple's on-chip energy counters (IOReport) and cover only those blocks of the SoC." = "Sistem gücü, cihazın tamamının tükettiği gücü gösterir ve Sistem Yönetim Denetleyicisinden (SMC) okunur.\n\nBileşen değerleri (CPU, GPU, Neural Engine, bellek) Apple’ın çip üzerindeki enerji sayaçlarından (IOReport) alınır ve yalnızca sistem çipinin ilgili bölümlerini kapsar.";
+"CPU Power" = "CPU gücü";
+"GPU Power" = "GPU gücü";
+"Neural Engine" = "Neural Engine";
+"Memory Power" = "Bellek gücü";
+
+/* MARK: - NetworkDetailView data usage (roadmap 1.2b) */
+"Data Usage" = "Veri kullanımı";
+"Tracks bytes transferred over physical Wi-Fi/Ethernet interfaces only — VPN and other virtual interfaces are excluded so their tunneled traffic isn't counted twice.\n\nMeasurement starts the moment this feature first ran on this Mac; there is no data from before that." = "Yalnızca fiziksel Wi-Fi ve Ethernet arayüzlerinden aktarılan baytlar sayılır. VPN ve diğer sanal arayüzler, aynı trafiğin iki kez sayılmasını önlemek için kapsam dışıdır.\n\nÖlçüm bu özelliğin Mac’te ilk çalıştığı anda başlar. Daha öncesine ait veri yoktur.";
+"Reset Statistics" = "İstatistikleri sıfırla";
+"Today" = "Bugün";
+"This Week" = "Bu hafta";
+"This Month" = "Bu ay";
+"Tracking since %@" = "Takip başlangıcı: %@";
+"Reset data usage statistics?" = "Veri kullanımı istatistikleri sıfırlansın mı?";
+"Reset" = "Sıfırla";
+"This clears all recorded download and upload totals. This cannot be undone." = "Kaydedilen tüm indirme ve yükleme toplamları silinecek. Bu işlem geri alınamaz.";
+
+/* MARK: - HistoryWindow (roadmap 1.3a part 2) */
+"1 Hour" = "1 saat";
+"24 Hours" = "24 saat";
+"7 Days" = "7 gün";
+"30 Days" = "30 gün";
+"Period" = "Dönem";
+"Refresh" = "Yenile";
+"Download" = "İndirme";
+"Upload" = "Yükleme";
+"Disk Read" = "Disk okuma";
+"Disk Write" = "Disk yazma";
+"Go to Settings" = "Ayarlara git";
+"Enable \"%@\" in Settings to record history." = "Geçmişi kaydetmek için Ayarlar’da \"%@\" seçeneğini açın.";
+
+/* MARK: - HistoryWindow weekly summary (roadmap 1.3b) */
+"%@ — avg %@, peak %@ (%@)" = "%@ — ortalama %@, en yüksek %@ (%@)";
+
+/* MARK: - About tab */
+"About" = "Hakkında";
+"Links" = "Bağlantılar";
+"Website" = "Web sitesi";
+"GitHub (Source Code)" = "GitHub (kaynak kodu)";
+"Report a Problem" = "Sorun bildir";
+"Support" = "Destek";
+"Sponsor on GitHub" = "GitHub’da sponsor ol";
+"Buy Me a Coffee (Ko-fi)" = "Kahve ısmarla (Ko-fi)";
+"Version %@" = "Sürüm %@";
+"Beta" = "Beta";
+"Performance Monitor" = "Performance Monitor";
+"A lightweight, open-source system monitor for your Mac's menu bar." = "Mac’inizin menü çubuğu için hafif, açık kaynaklı bir sistem izleyici.";
+"MIT Licensed" = "MIT lisanslı";
+
+/* MARK: - Accessibility */
+"Move Up" = "Yukarı taşı";
+"Move Down" = "Aşağı taşı";
+"Move Earlier" = "Öne taşı";
+"Move Later" = "Sona doğru taşı";
+
+
+/* MARK: - Onboarding tour (1.2c) */
+"Skip" = "Atla";
+"Back" = "Geri";
+"Next" = "İleri";
+"It lives up here, in your menu bar." = "Uygulamayı burada, menü çubuğunda bulabilirsiniz.";
+"What shows in your menu bar?" = "Menü çubuğunuzda neler görünsün?";
+"Pick the metrics you want to see. You can fine-tune these anytime in Settings." = "Görmek istediğiniz ölçümleri seçin. Seçiminizi istediğiniz zaman Ayarlar’dan değiştirebilirsiniz.";
+"Live preview" = "Canlı önizleme";
+"Nothing selected — pick at least one metric above." = "Henüz seçim yapmadınız. Yukarıdan en az bir ölçüm seçin.";
+"Your at-a-glance overview" = "Bir bakışta sisteminiz";
+"One click on the menu bar icon opens a compact overview of everything at once." = "Menü çubuğundaki simgeye tıklayarak tüm ölçümlerin özetini görebilirsiniz.";
+"Open the overview" = "Genel bakışı aç";
+"Couldn't open it automatically — click the app's icon in your menu bar to see it." = "Genel bakış otomatik olarak açılamadı. Görmek için menü çubuğundaki uygulama simgesine tıklayın.";
+"Click any card for a detailed window." = "Ayrıntıları görmek için bir karta tıklayın.";
+"Get a heads-up (optional)" = "Uyarı alın (isteğe bağlı)";
+"Optionally get a notification when something needs your attention. You can skip this entirely." = "Dikkatinizi gerektiren bir durum olduğunda bildirim alabilirsiniz. Bu adımı atlayabilirsiniz.";
+"Enable alerts" = "Uyarıları aç";
+"Notify me when CPU is above" = "CPU kullanımı şu değeri aşınca bildir";
+"Fine-tune memory, disk, GPU and thermal alerts later in Settings." = "Bellek, disk, GPU ve sıcaklık uyarılarını daha sonra Ayarlar’dan düzenleyebilirsiniz.";
+"You're all set" = "Her şey hazır";
+"A couple of optional permissions, and you're ready to go." = "İsterseniz aşağıdaki izinleri verip başlayabilirsiniz.";
+"Getting started" = "Başlarken";
+"Show the welcome tour again" = "Tanıtım turunu tekrar göster";
+"Show Tour" = "Turu göster";
+"Top Disk Usage" = "En çok disk kullananlar";
+"Shows combined read and write throughput for processes running under your user account.\n\nWithout administrator privileges macOS only reports disk activity for your own processes, so system processes are not listed and this is not a complete, system-wide ranking." = "Kullanıcı hesabınızda çalışan işlemlerin toplam okuma ve yazma hızını gösterir.\n\nYönetici yetkisi olmadan macOS yalnızca kendi işlemlerinizin disk etkinliğini bildirir. Bu durumda sistem işlemleri sıralamaya dahil edilmez.";
+
+/* MARK: - Process glossary */
+"What is %@?" = "%@ nedir?";
+"High usage is normal for this one." = "Bu işlem için yüksek kullanım normaldir.";
+
+/* MARK: - Verdict banner */
+"All quiet." = "Her şey yolunda.";
+/* History: what happened to the machine, marked on the graphs. */
+"Went to sleep, %@" = "Uykuya geçti, %@";
+"Woke up, %@" = "Uyandı, %@";
+"Woke up because %1$@, %2$@" = "Uyanma nedeni: %1$@, %2$@";
+"Started throttling, %@" = "Performans kısıtlaması başladı, %@";
+"the lid was opened" = "kapak açıldı";
+"the keyboard or trackpad was used" = "klavye veya izleme dörtgeni kullanıldı";
+"the power button was pressed" = "güç düğmesine basıldı";
+"network activity" = "ağ etkinliği";
+"a scheduled task" = "zamanlanmış görev";
+"Running hot, so macOS is slowing things down to cool off." = "Mac çok ısındı. macOS soğuması için performansı düşürüyor.";
+"Warm enough that macOS has started slowing things down." = "Mac ısındığı için macOS performansı sınırlamaya başladı.";
+"Memory is short, so the Mac is shuffling %.1f GB between memory and disk." = "Bellek yetersiz. Mac, bellek ile disk arasında %.1f GB veri taşıyor.";
+"%@ is using %.0f%% of the CPU." = "%@ işlemi CPU’nun %.0f%% kadarını kullanıyor.";
+"CPU is at %.0f%%, spread across several processes." = "CPU kullanımı %.0f%% ve yük birden fazla işleme dağılmış.";
+"Only %.1f GB left on the startup disk." = "Başlangıç diskinde yalnızca %.1f GB kaldı.";
+"%ld things worth a look." = "İncelenmesi gereken %ld durum var.";
+/* Advice: what the reader can do about each finding. */
+"Everything will run slower until it cools down. Check what is driving the heat, and give the machine some air if it is on a soft surface." = "Mac soğuyana kadar işlemler daha yavaş çalışacak. Isınmaya neyin yol açtığını kontrol edin. Mac yumuşak bir yüzeydeyse hava akışını sağlayın.";
+"That shuffling is what makes a Mac feel slow. Quitting apps you are not using will free memory; Top Memory shows which are holding the most." = "Bu veri aktarımı Mac’inizi yavaşlatır. Kullanmadığınız uygulamaları kapatarak bellekte yer açabilirsiniz. En çok bellek kullananlar bölümünde hangi uygulamaların en fazla yer kapladığını görebilirsiniz.";
+"%@ Being busy is normal for this one." = "%@ Bu işlemin yoğun çalışması normaldir.";
+"If you did not start it and it stays busy while you are doing nothing, it may be stuck. Top CPU lets you quit it." = "Bu işlemi siz başlatmadıysanız ve Mac’i kullanmadığınızda da yoğun çalışıyorsa takılmış olabilir. En çok CPU kullananlar bölümünden işlemi sonlandırabilirsiniz.";
+"No single process is responsible. Top CPU in the CPU window shows how it is divided." = "Yük birden fazla işleme dağılıyor. Dağılımı CPU penceresindeki En çok CPU kullananlar bölümünde görebilirsiniz.";
+"Not a problem by itself: macOS uses spare memory as cache and frees it when something needs it. It only matters once swap starts growing." = "macOS boş belleği önbellek olarak kullanır ve gerektiğinde serbest bırakır. Takas alanı kullanımı artmaya başlarsa durumu inceleyin.";
+"macOS needs free space to work properly. Emptying the Bin and checking Storage in System Settings is the usual fix." = "macOS’un düzgün çalışması için boş alana ihtiyacı var. Çöp Sepeti’ni boşaltmak ve Sistem Ayarları’ndaki Depolama bölümünü incelemek genellikle işe yarar.";
+"Show details" = "Ayrıntıları göster";
+"Hide details" = "Ayrıntıları gizle";
+"Open %@" = "%@ aç";
+"Memory is %.0f%% full." = "Belleğin %.0f%% kadarı dolu.";
+
+/* Overview warnings and physical memory accounting */
+"Overview warnings" = "Genel bakış uyarıları";
+"Show overview warnings" = "Genel bakış uyarılarını göster";
+"Controls warnings in the overview. Notification alerts are configured separately below." = "Genel bakışta gösterilen uyarıları yönetir. Bildirimleri aşağıdan ayrıca ayarlayabilirsiniz.";
+"Used: App + Wired + Compressed. Reclaimable file cache is excluded.\n\nApp: Anonymous memory minus purgeable pages.\n\nWired: Memory locked in RAM by the kernel and drivers.\n\nCompressed: Physical RAM used to store compressed pages.\n\nSwap: Memory stored on disk. Swap in use alone does not mean RAM is currently under pressure." = "Kullanılan bellek – Uygulama, sabit ve sıkıştırılmış bellek toplamı. Geri kazanılabilir dosya önbelleği hariçtir.\n\nUygulama – Serbest bırakılabilir sayfalar çıkarıldıktan sonra kalan anonim bellek.\n\nSabit – Çekirdek ve sürücüler tarafından RAM’de kilitlenen bellek.\n\nSıkıştırılmış – Sıkıştırılmış sayfaları saklamak için kullanılan fiziksel RAM.\n\nTakas – Diskte saklanan bellek. Takas kullanımından tek başına RAM’in şu anda baskı altında olduğu sonucu çıkarılamaz.";
+"Enable all alerts" = "Tüm uyarıları etkinleştir";
+"Turn off to silence overview warnings, threshold colours, and notification alerts. Individual choices are preserved." = "Genel bakış uyarılarını, eşik renklerini ve bildirimleri kapatır. Tek tek yaptığınız seçimler korunur.";
+
+/* Memory pressure menu bar metric */
+"Memory Pressure" = "Bellek baskısı";
+"Memory pressure: %@" = "Bellek baskısı: %@";
+"Normal" = "Normal";
+"Warning" = "Uyarı";
+"Dot" = "Nokta";
+"Dot + label" = "Nokta ve etiket";

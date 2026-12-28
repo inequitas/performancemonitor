@@ -126,6 +126,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case de     = "de"
     case fr     = "fr"
     case es     = "es"
+    case tr     = "tr"
     case zhHans = "zh-Hans"
     case ja     = "ja"
 
@@ -139,6 +140,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .de:     return "Deutsch"
         case .fr:     return "Français"
         case .es:     return "Español"
+        case .tr:     return "Türkçe"
         case .zhHans: return "简体中文"
         case .ja:     return "日本語"
         }
